@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn Project Intent into a Completion Contract | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Long autonomous runs become dependable when project intent resolves into a protected completion contract: executable checks, preserved evidence, and explicit limits on what the agent can claim.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-a-completion-contract.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Turn Project Intent into a Completion Contract | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Long autonomous runs become dependable when project intent resolves into a protected completion contract: executable checks, preserved evidence, and explicit limits on what the agent can claim.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-a-completion-contract.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Turn Project Intent into a Completion Contract</h1>
+      <p>Long autonomous runs become dependable when project intent resolves into a protected completion contract: executable checks, preserved evidence, and explicit limits on what the agent can claim.</p>
+      <p class="post-date">Updated November 29, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Resolve intent into observable obligations</h2>
+        <p>An overnight agent needs a completion condition it cannot redefine. The central engineering task is to turn project intent into a contract whose evaluator remains authoritative throughout implementation. Verifiable loops work when the system can compare each attempt with an answer key. Without that separation, an agent can produce convincing software, passing tests, and a completion report that all embody the same misunderstanding.</p>
+        <p>Start with intent.md, but make discovery resolve consequential ambiguities before generating spec.md and plan.md. For every requirement, record the supported input domain, observable result, acceptance check, and unresolved assumptions. Replace “support PSD files” with obligations for particular document structures, rendered output, metadata preservation, and unsupported features. Label each obligation by its evidence source: a public specification, an observed reference behavior, or an owner decision. These have different authority. A documented requirement can define correctness; one observed example establishes only that example. Where legacy quirks or integrations lack an oracle, narrow the promise or request a decision. Do not let the implementation agent silently convert missing knowledge into product behavior.</p>
+      </section>
+      <section class="article-section">
+        <h2>Give the contract an evaluator the agent cannot edit</h2>
+        <p>Once obligations are explicit, encode them as checks outside the implementation agent’s write authority. Keep acceptance fixtures, expected outputs, comparison rules, and the verification entry point in a protected revision or separate checkout. Record that revision with each run. Let the agent add development tests freely, but require it to pass the protected suite through a harness that supplies the candidate artifact to the evaluator. Otherwise, changing an expected image, skipping an inconvenient case, or widening a tolerance becomes an alternative route to “success.”</p>
+        <p>Build the evaluator around observable behavior. For a document importer, combine parsing checks with reference rendering and preservation checks for fields the contract promises to retain. Define image tolerances before implementation and explain what differences they permit. Round-trip tests are useful but insufficient: an encoder and decoder can agree while both violate the external format. Add protected regression fixtures whenever a discovered defect becomes a confirmed obligation. Compiler feedback, particularly from strong typing, supplies another fast constraint; automated security scanning supplies a separate required gate. Browser screenshots or recordings can support review of interaction behavior, but they are evidence, not automatic proof of correctness. An acceptance change should create a new contract revision with a recorded reason and independent review, never disappear inside a repair commit.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make the loop produce evidence and durable state</h2>
+        <p>With the evaluator protected, the autonomous loop becomes a controlled sequence: build a candidate, execute checks, preserve results, classify failures, and attempt a bounded repair. The harness should own the final state transition. A model saying “done” is merely a request to run verification. Accept completion only when every required gate passes against the same candidate revision and the declared scope contains no unresolved blocking decisions. Distinguish product failures from evaluator failures: a browser that never launched or a fixture that could not load provides no evidence that the product passed.</p>
+        <p>Use the intent → spec → plan chain as durable memory between agent threads, then add a compact evidence ledger. For each obligation, retain its identifier, current result, candidate revision, evaluator revision, failure artifact, and any unresolved interpretation. Preserve useful failed hypotheses so a fresh context does not repeat the same unsuccessful repair. Feed the next attempt the relevant specification fragment and failure evidence instead of an ever-growing transcript. Put iteration, runtime, and spending limits in the harness. If repeated attempts produce no new evidence, or the next repair requires an undocumented behavior decision, stop with a precise blocked report. A budget ending is not completion; an unknown is not permission to invent an answer.</p>
+      </section>
+      <section class="article-section">
+        <h2>Scale execution while keeping one definition of success</h2>
+        <p>That durable contract makes parallelism useful because workers can share obligations without sharing an entire conversation. Assign independent agents bounded implementation areas or distinct failure clusters in isolated workspaces. Give each the same contract revision and require candidate changes plus verification evidence as its handoff. Run independent review against the original obligations, especially where a patch changes error handling or unsupported-input behavior. Local green results do not compose automatically: the integrated candidate must pass the protected evaluator again. Parallel workers accelerate attempts; they do not gain authority to revise acceptance criteria.</p>
+        <p>Route models and checks according to the uncertainty exposed by those attempts. Use cheaper execution for narrow, well-specified repairs and reserve stronger reasoning for ambiguous failures or interactions across components. Run fast compiler and focused regression checks before expensive rendering or browser suites, while keeping the full required suite mandatory for completion. Track spending against newly satisfied obligations and recurring failures so an overnight run cannot consume its budget polishing an already passing area. The resulting contract does not guarantee exact fulfillment of every unstated intention. It makes a narrower, defensible claim: this candidate satisfies these protected obligations, under these checks, with these uncertainties explicitly excluded or resolved. That is the target an autonomous agent can pursue without being allowed to move it.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Translate each requirement into an observable obligation with an evidence source and explicit uncertainty boundary.</li>
+          <li>Keep acceptance fixtures, expected outputs, and comparison rules outside the implementation agent’s write authority.</li>
+          <li>Let the harness declare completion only from required checks against one candidate and contract revision.</li>
+          <li>Persist obligation-level evidence and failed hypotheses so fresh agent contexts can continue without guessing.</li>
+          <li>Parallelize bounded work and route models by uncertainty, but require integrated verification before claiming success.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-theaiexplainer">TheAiExplainer</a> · <a href="/sources.html#creator-matthew-berman">Matthew Berman</a> · <a href="/sources.html#creator-rob-shocks">Rob Shocks</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

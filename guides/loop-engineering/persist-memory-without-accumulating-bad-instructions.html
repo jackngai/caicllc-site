@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persist Memory Without Accumulating Bad Instructions | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Persistent memory improves autonomous execution only when the harness keeps working state separate from evidence and promotes verified, scoped lessons into future instructions.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/persist-memory-without-accumulating-bad-instructions.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Persist Memory Without Accumulating Bad Instructions | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Persistent memory improves autonomous execution only when the harness keeps working state separate from evidence and promotes verified, scoped lessons into future instructions.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/persist-memory-without-accumulating-bad-instructions.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Persist Memory Without Accumulating Bad Instructions</h1>
+      <p>Persistent memory improves autonomous execution only when the harness keeps working state separate from evidence and promotes verified, scoped lessons into future instructions.</p>
+      <p class="post-date">Updated November 29, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Separate what happened from what should happen again</h2>
+        <p>An agent that remembers every correction eventually inherits a contradictory operating manual. Long autonomous runs amplify the problem: a temporary workaround becomes policy, a failed experiment becomes precedent, and yesterday’s assumptions quietly govern tomorrow’s project. The central design constraint is therefore an authority boundary. Persist execution freely, but require evidence before persisted content becomes an instruction. A local Markdown vault provides continuity; a promotion process determines whether that continuity improves behavior or preserves mistakes.</p>
+        <p>Give the harness three distinct stores. Execution checkpoints describe the current run: task identifier, repository revision, completed steps, pending work, blockers, and the next verification command. Evidence logs record observations: commands, exit statuses, relevant output, artifact locations, and the revisions tested. Durable rules prescribe future behavior within a defined scope. Keep the intent → spec → plan chain alongside these stores as the project’s requirements authority. A checkpoint can say that a browser test remains unfinished; an evidence record can show its failure; neither can silently redefine the intended behavior. On restart, load the approved artifacts and latest checkpoint, then retrieve supporting evidence as needed.</p>
+      </section>
+      <section class="article-section">
+        <h2>Distill evidence into candidates, not immediate edits</h2>
+        <p>Once those stores are separate, the agent can inspect its history without treating that history as policy. Implement the scheduled “dream” process as a pipeline: select completed sessions, extract candidate lessons, compare them with existing rules, and generate proposed changes. Run it at session boundaries or on a maintenance schedule rather than after every failed command. Distilling an unresolved debugging session encourages the system to canonize its latest hypothesis. Each candidate should identify the observed failure, the proposed behavioral change, and why that change should apply beyond the original incident.</p>
+        <p>Use a structured record inside each candidate file: `id`, `status`, `scope`, `rule`, `source_refs`, `observed_revision`, `assumptions`, `expires_at`, and `regression_check`. Link source references to specific evidence entries rather than entire conversations. Distinguish three dispositions: resume the task, correct the project documentation, or propose a durable rule. “The migration timed out” belongs in execution history. “The specification omitted the supported migration window” calls for an artifact correction. Only a supported, reusable constraint warrants future instructions. Deduplication must compare meaning and scope, not just wording: two superficially different rules may prescribe the same behavior, while identical wording may depend on different subsystem assumptions.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make promotion a verified, serialized change</h2>
+        <p>Candidate records create a reviewable boundary; promotion should cross it through a controlled repository change. Have the distillation skill produce a Memory Improvement Overview containing the proposed diff, supporting evidence, conflicts, expiry conditions, and verification results. Preserve human approval before applying changes to durable instructions. This keeps overnight execution autonomous under approved rules while reserving changes to those rules for review. Schedule analysis and application separately so the system cannot manufacture a lesson and immediately grant it authority during the same unresolved run.</p>
+        <p>For each candidate, reproduce the triggering case against a pinned revision and define a neighboring case where the rule should not apply. A proposed frontend rule requiring browser evidence should demonstrate the intended behavior with screenshots or video, but should not force browser work onto an unrelated documentation change. Use an independent agent thread to inspect the candidate, its evidence, and its consistency with intent and spec. Independence helps expose missing context; it does not replace executable checks. Parallelize evidence extraction and candidate review across sessions, then serialize reconciliation and promotion through one writer. Give each review the same base rules revision, reject stale proposals after conflicting changes, and record promoted rule IDs with their commit. Otherwise, parallel agents can each make reasonable edits that collectively create contradictory policy.</p>
+      </section>
+      <section class="article-section">
+        <h2>Load narrowly, expire deliberately, and budget the loop</h2>
+        <p>Verified promotion still fails if every approved lesson enters every context forever. Keep global instructions limited to broadly applicable operating principles, and place subsystem rules in localized files loaded for the relevant work. Make that selection an explicit harness responsibility rather than assuming every agent discovers every file automatically. At run start, record the rules revision and selected rule IDs with the checkpoint. Keep that snapshot stable through the run unless you deliberately restart against a newer revision. Stable inputs make failures attributable: you can distinguish a code regression from a changed instruction set.</p>
+        <p>Treat expiry as a revalidation trigger, not silent deletion of project requirements. Time-sensitive operational lessons can leave active context when their review date passes; enduring requirements remain in intent or spec until deliberately changed. Recheck rules when their named assumptions change, and propose retiring those contradicted by newer evidence. Control cost by processing only sessions since the last distillation checkpoint, retrieving referenced evidence instead of whole transcripts, and limiting each cycle’s candidates and verification attempts. Route extraction and duplicate detection to a cheaper model where adequate; reserve stronger reasoning for conflicting rules, scope judgments, and promotion review. Set explicit stop conditions for unresolved candidates so memory maintenance cannot become another unbounded autonomous loop. The useful outcome is a small, traceable instruction set backed by retrievable evidence: enough memory to resume accurately, with enough restraint to avoid repeating history as policy.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Separate execution checkpoints, evidence logs, and durable rules by authority.</li>
+          <li>Distill completed sessions into scoped candidates with provenance, assumptions, expiry, and regression checks.</li>
+          <li>Require a reviewable diff, verification evidence, and human approval before promoting durable instructions.</li>
+          <li>Parallelize analysis, serialize promotion, and pin the rules revision used by each run.</li>
+          <li>Budget memory maintenance and retrieve evidence selectively instead of replaying entire histories.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-austin-marchese">Austin Marchese</a> · <a href="/sources.html#creator-rob-shocks">Rob Shocks</a> · <a href="/sources.html#creator-julie-kaiser">Julie Kaiser</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

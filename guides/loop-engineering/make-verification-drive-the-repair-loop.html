@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make Verification Drive the Repair Loop | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Build autonomy around a candidate-to-verdict contract that turns test results, rendered evidence, and calibrated model judgments into bounded repair decisions.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/make-verification-drive-the-repair-loop.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Make Verification Drive the Repair Loop | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Build autonomy around a candidate-to-verdict contract that turns test results, rendered evidence, and calibrated model judgments into bounded repair decisions.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/make-verification-drive-the-repair-loop.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Make Verification Drive the Repair Loop</h1>
+      <p>Build autonomy around a candidate-to-verdict contract that turns test results, rendered evidence, and calibrated model judgments into bounded repair decisions.</p>
+      <p class="post-date">Updated November 29, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Define the verdict before extending the run</h2>
+        <p>An overnight agent needs a trustworthy verdict more than a longer instruction. The central design choice is to make verification determine the next action: accept the candidate, select a repair, gather missing evidence, or stop. If the builder can declare success from its own narrative, extending runtime only extends the opportunity to drift. Put acceptance criteria outside the builder’s working context and give the harness responsibility for enforcing them.</p>
+        <p>Start with an executable answer key wherever one exists. For a file-format implementation, translate public specifications into fixtures, parser assertions, round-trip checks, and compatibility cases. Use compiler and type feedback to reject invalid candidates cheaply, then run behavioral tests and security scans. Keep these gates distinct: compilation establishes structural validity, tests cover specified behavior, and scanning supplies another class of evidence. None establishes complete correctness. Undocumented compatibility quirks remain unknown until captured as reproducible cases.</p>
+        <p>Represent the verdict as structured data rather than a reviewer essay. A useful contract contains `candidate_id`, `criterion_id`, `status`, `evidence_refs`, and `failure_signature`. Allow `pass`, `fail`, and `unknown`; missing evidence must not silently become a pass. Version the acceptance contract separately from implementation changes. Otherwise, the agent can appear to improve by weakening the test that exposed its mistake.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make every candidate produce an evidence bundle</h2>
+        <p>Once acceptance is explicit, require each candidate to produce the evidence needed to decide it. Associate the code revision, dependency state, test output, generated artifacts, and captures with one candidate identifier. An attractive screenshot from an earlier revision cannot validate the current implementation. Likewise, an export job reporting success does not establish that the exported video contains the intended audio or that a document opens correctly.</p>
+        <p>Order verification by cost and diagnostic value. Run compilation, focused behavioral checks, and automated security scanning before expensive rendering or computer use. Then exercise representative user journeys and inspect the actual outputs. A scroll-driven website needs browser evidence at defined viewport sizes and scroll positions. A video workflow needs checks against the script for omissions, clipping, and timing. Preserve editable project files alongside final exports so a failed verdict can lead to a targeted repair rather than regeneration of the entire artifact.</p>
+        <p>Where an API is unavailable, computer use can reach the final export or inspection step. For repeated interactions, consider converting an observed browser workflow into a reusable CLI that a cheaper model can operate. Keep the observable outcome as the acceptance boundary: executing the recorded clicks is insufficient if the website changed or the export never completed. Parallelize independent checks against a frozen candidate, but collect their results before authorizing another mutation.</p>
+      </section>
+      <section class="article-section">
+        <h2>Calibrate the judge separately from the builder</h2>
+        <p>That evidence bundle lets a separate judge assess qualities deterministic checks cannot capture. Give the judge the target specification, reference material, criterion rubric, and candidate evidence. Avoid including the builder’s persuasive account of why its implementation is correct. Separation reduces one route to self-confirmation, but a different agent identity alone does not create an impartial evaluator. Its judgments still need calibration.</p>
+        <p>Before using model verdicts to control long runs, test the rubric on examples you already consider acceptable and unacceptable. Include near misses: a visually convincing layout with broken interaction, a complete export with clipped speech, or a polished clone missing a required behavior. Require criterion-level findings tied to observable evidence. If the judge repeatedly accepts those failures, revise the rubric or evidence collection before giving it control. When evidence is ambiguous, return `unknown` and request a specific additional observation.</p>
+        <p>Do not average all results into one quality score. A visual preference must not compensate for a failed required test or unresolved security finding. Use deterministic gates for requirements they can establish and model judgments for explicitly identified qualitative criteria. Route routine checks and reproducible repairs to cheaper models; reserve stronger reasoning or visual inspection for ambiguous failures and difficult diagnosis. Constrain judge output to verdicts, evidence, and repair-relevant findings so evaluation does not become an expensive parallel writing task.</p>
+      </section>
+      <section class="article-section">
+        <h2>Use failure signatures to choose repairs or stop</h2>
+        <p>With credible verdicts in place, the repair loop becomes a controller rather than repeated prompting. Normalize each failure into a signature that identifies the criterion, relevant component, and observed mismatch. For example, `export.audio:script_segment_14:missing` is more actionable than “video quality failed.” Group cascading symptoms where possible so one broken dependency does not trigger several conflicting repairs. Dispatch a bounded repair task with the failing evidence, permitted scope, and the check that will establish recovery.</p>
+        <p>Persist a compact repair ledger across context resets: signature, attempted intervention, resulting candidate, and verification outcome. Record observations rather than claims of completion. When the same signature returns after repeated attempts, require a changed hypothesis or better evidence before spending another iteration. A supervising agent can inspect a worker’s screen or interaction trace to distinguish a product defect from a stalled tool session or context failure. If diagnosis still does not improve, stop with the unresolved evidence instead of granting unlimited retries.</p>
+        <p>Bound the controller by attempts per signature, wall time, and spend, with explicit allowance for final verification. Parallel repair workers should use isolated candidates; merge their changes through the same acceptance gates because separately passing patches can fail together. Retest the implicated behavior after each repair and run the required integrated checks before acceptance. The loop is complete only when the current candidate satisfies the contract. Long runtime then buys additional verified progress, while repeated unproductive attempts produce a precise stopping condition.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Define and version acceptance criteria independently of the builder’s changes.</li>
+          <li>Tie every verdict to evidence from one identifiable candidate.</li>
+          <li>Calibrate model judges on known failures before trusting them to control repairs.</li>
+          <li>Persist failure signatures and repair outcomes across context resets.</li>
+          <li>Bound retries, runtime, and spend while reserving capacity for final verification.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-theaiexplainer">TheAiExplainer</a> · <a href="/sources.html#creator-nate-herk-ai-automation">Nate Herk | AI Automation</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a> · <a href="/sources.html#creator-ai-for-humans">AI For Humans</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
