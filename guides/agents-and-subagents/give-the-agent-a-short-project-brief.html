@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give the Agent a Short Project Brief | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="A short project brief helps a coding agent find the right files, follow your working rules, and check its work without carrying an entire instruction library into every task.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/give-the-agent-a-short-project-brief.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Give the Agent a Short Project Brief | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="A short project brief helps a coding agent find the right files, follow your working rules, and check its work without carrying an entire instruction library into every task.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/give-the-agent-a-short-project-brief.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Give the Agent a Short Project Brief</h1>
+      <p>A short project brief helps a coding agent find the right files, follow your working rules, and check its work without carrying an entire instruction library into every task.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Give the agent a map of the project</h2>
+        <p>A coding agent needs a short, reliable map of your project. Unlike a chat assistant that mainly responds to what you paste, an agent can use tools: capabilities for reading files, editing code, and running terminal commands. That makes project knowledge immediately useful. Before it changes a website, it should know where the pages live, which files are generated, and how you check whether an edit worked.</p>
+        <p>That information becomes part of its context, meaning the information available to it while it works. Context can include your request, instructions, files it reads, and results returned by tools. The context window is the limited amount it can consider at once. Filling it with old instructions, repeated advice, and unrelated procedures leaves more material to sort through. Your brief should answer one question: what does this agent need to know to work correctly here?</p>
+      </section>
+      <section class="article-section">
+        <h2>Write the smallest useful brief</h2>
+        <p>With that question in mind, create a project instruction file using the filename and location your agent expects. Confirm how your tool loads project instructions instead of assuming any Markdown file will be read automatically. Start with three things: relevant files, working rules, and useful commands. Describe the actual project rather than the architecture you hope to build. If you do not know the commands, ask the agent to inspect the project and propose a brief without changing anything.</p>
+        <p>For a small website, an illustrative brief might read: “Page content lives in src/pages; shared layouts live in src/layouts; public contains images. Edit source files rather than generated output in dist. Reuse the existing layout and styling. Ask before adding dependencies or deploying. Run npm run build after changes.” Those paths and commands are examples, so verify yours before saving them. Add a short purpose statement if it affects decisions, such as “This site publishes guides for first-time AI users.” Skip generic instructions like “produce excellent code”; specific constraints give the agent something it can act on.</p>
+      </section>
+      <section class="article-section">
+        <h2>Keep detailed procedures behind the map</h2>
+        <p>Once the brief identifies the essentials, use it to point toward details instead of absorbing them. A project with several sites might have one workspace map and a separate maintenance file for each site. Each maintenance file can explain that site&#39;s architecture, update rules, and deployment history. The root brief only needs to identify which file applies. This keeps a routine text edit from carrying the instructions for every property you maintain.</p>
+        <p>The same approach applies to skills and sub-agents. A skill is a reusable package of instructions, sometimes accompanied by code or reference material. Keep specialized procedures available when needed, particularly those containing private project knowledge or repeatable code. A sub-agent is a separate agent assigned a narrower task. If you delegate a navigation review, give it the relevant page locations, design rules, and requested result. Do not assume that delegation automatically supplies the right context. A concise brief makes that handoff easier because the important information already has a clear home.</p>
+      </section>
+      <section class="article-section">
+        <h2>Maintain the brief by removing friction</h2>
+        <p>That clear home stays useful only if you maintain it. After a task goes wrong, ask whether the agent lacked a project fact, followed an outdated rule, or encountered an unclear instruction. Fix that specific gap. If it repeatedly edits generated files, name the source directory and explain which output to leave alone. If the build command changes, replace the old command. Avoid adding a paragraph after every disappointing result; accumulated exceptions can make the brief harder to follow than the project itself.</p>
+        <p>Periodically ask for a read-only audit of the brief and related skills: identify duplicates, stale instructions, and procedures that can move out of the default context. Review the findings before deleting anything. Some custom integration instructions may also become unnecessary when a suitable MCP server is available. MCP, or Model Context Protocol, is a standard way to connect an agent to external tools and information. Check that the connector actually covers your workflow before replacing a working integration. The goal is a brief that remains a dependable map: enough context to begin correctly, with clear directions to further detail.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Put relevant files, working rules, and verified commands in the project brief.</li>
+          <li>Confirm how your agent loads instructions before relying on the file.</li>
+          <li>Link to specialized procedures instead of loading every procedure into every task.</li>
+          <li>Give sub-agents the project context needed for their specific assignment.</li>
+          <li>Audit instructions periodically, correcting gaps and removing stale or duplicated material.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-mark-kashef">Mark Kashef</a> · <a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-dain-digital-artificial-intelligence-navigator">DAIN - Digital Artificial Intelligence Navigator</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check the Work Before Accepting “Done” | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Make an agent’s completion claim reviewable by defining observable checks, inspecting its changes, and requiring evidence that the finished work behaves as requested.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-done.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Check the Work Before Accepting “Done” | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Make an agent’s completion claim reviewable by defining observable checks, inspecting its changes, and requiring evidence that the finished work behaves as requested.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-done.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Check the Work Before Accepting “Done”</h1>
+      <p>Make an agent’s completion claim reviewable by defining observable checks, inspecting its changes, and requiring evidence that the finished work behaves as requested.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Define what would prove the task is finished</h2>
+        <p>“Done” should mean the requested behavior has been demonstrated. A coding agent can use tools, meaning capabilities that let it read files, edit code, or run commands. That makes it more useful than a chat response, but it also creates a gap between what it says happened and what actually happened. Your job is to close that gap with observable completion checks, starting before the agent changes anything.</p>
+        <p>Suppose you ask it to fix a contact form that accepts empty submissions. Replace “fix the validation” with a concrete brief: an empty required field prevents submission, a useful message appears beside that field, and a valid submission still works. Ask the agent to identify how it will check each condition. For a larger task, use stages with their own checks so an early mistake does not carry through the whole implementation. Keep the checks proportional: a wording correction needs a careful inspection; a form change needs evidence about behavior.</p>
+      </section>
+      <section class="article-section">
+        <h2>Inspect the changes against that agreement</h2>
+        <p>Once the completion checks are clear, inspect what the agent actually changed. Ask for a diff, a view showing added and removed lines, alongside a short explanation of how each changed file supports the brief. You do not need to understand every line to notice that a small form fix also altered deployment settings or removed unrelated content. Ask about unexpected changes before accepting the result. A plausible explanation helps you review, but it does not establish that the change was necessary or correct.</p>
+        <p>This review catches two different problems: false completion, where the agent claims success without delivering it, and overreach, where it takes actions outside your authorization. Set boundaries before execution: recoverable local edits can proceed, while publishing, destructive deletion, or sending sensitive data should require explicit permission or be blocked through tool permissions. Automatic approval is fallible, so it should not be your only protection. When the agent produces a visual or media artifact, inspect the finished output and confirm that any requested editable source file is present. A convincing preview alone does not prove the deliverable is complete.</p>
+      </section>
+      <section class="article-section">
+        <h2>Require results from checks that actually ran</h2>
+        <p>After the changes make sense, ask for evidence that they work. “Tests should pass” describes an expectation. “I added tests” describes another file change. Neither tells you whether a check ran successfully. Request the command or procedure used, its actual result, and anything that failed, was skipped, or could not run. For the contact form, have the agent show which checks cover empty fields and valid submissions. A successful check of unrelated behavior cannot establish that your requested fix works.</p>
+        <p>Separate automated results from direct inspection. A command may complete successfully while the form still displays an unreadable error message. Open the relevant screen and try the behavior yourself, or ask the agent to exercise it and provide reviewable observations. The same principle applies to other outputs: generated audio should be checked against its script for missing or clipped speech. If a missing dependency or unavailable service prevents verification, record the affected condition as unverified. You can decide whether to accept that limitation, but it should remain visible in the completion report.</p>
+      </section>
+      <section class="article-section">
+        <h2>Give the final review a fresh perspective</h2>
+        <p>With changes and check results available, a fresh reviewer can test whether the evidence supports the original request. Start another session and provide the brief, acceptance checks, relevant files, and reported results. This is the reviewer’s context: the information available to it while working. Ask it to inspect the implementation against the brief and identify unsupported completion claims. Giving it only the implementing agent’s summary leaves it dependent on that agent’s account.</p>
+        <p>Some agents can delegate this review to a sub-agent, a separate agent session assigned a bounded task. Delegation helps organize the work, but a second agent’s approval is still a claim to inspect. Require its findings and supporting evidence, then scale your own review to the consequences: light inspection for a trivial edit, direct review for customer-facing changes, and stronger scrutiny for financial or legal effects. Accept “done” when the agreed behavior is supported by inspected changes and actual check results, with remaining limitations stated plainly.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Define observable completion checks before the agent edits files.</li>
+          <li>Review the diff and question changes outside the original brief.</li>
+          <li>Ask what checks actually ran, what passed, and what remains unverified.</li>
+          <li>Give a fresh reviewer the original request and implementation, not just a completion summary.</li>
+          <li>Match human review to the consequences of failure.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-rannes-man">文恩澄 Rannes Man</a> · <a href="/sources.html#creator-nate-herk-ai-automation">Nate Herk | AI Automation</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

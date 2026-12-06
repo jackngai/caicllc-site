@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your First Agent Task: Make One Small File Change | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Learn how a coding agent works by giving it one small, verifiable file change and following its path from inspection to edit to evidence.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/your-first-agent-task-make-one-small-file-change.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Your First Agent Task: Make One Small File Change | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Learn how a coding agent works by giving it one small, verifiable file change and following its path from inspection to edit to evidence.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/your-first-agent-task-make-one-small-file-change.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Your First Agent Task: Make One Small File Change</h1>
+      <p>Learn how a coding agent works by giving it one small, verifiable file change and following its path from inspection to edit to evidence.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>1. Give the agent a finish line</h2>
+        <p>Your first agent task should make its work easy to follow: one file, one intended change, and one clear way to tell whether it succeeded. A coding agent extends the chat experience with tools, capabilities that let it read files, edit them, and run commands. That access makes practical work possible, but it also makes vague instructions expensive. “Improve this project” leaves the agent choosing both the problem and the boundaries. A small task lets you learn how it operates while keeping the result reviewable.</p>
+        <p>For example, choose a project whose README contains an outdated setup command, with the correct command confirmed in the project configuration. Open the agent in that project&#39;s folder and ask: “Inspect the README and project configuration. Update only the outdated local startup command in README.md to match the configured command. Preserve surrounding text. If the correct replacement is unclear, explain the ambiguity before editing. Show the change and describe how you checked it.” This gives the agent a target, a source of evidence, and a stopping point.</p>
+      </section>
+      <section class="article-section">
+        <h2>2. Watch it gather the evidence</h2>
+        <p>With that boundary established, the agent should inspect before editing. Its first useful action is a tool call that reads or searches project files. A tool call is an operation the agent requests, such as opening the README or running a command that lists files. The returned content becomes context: information available to the model when it decides what to do next. Being inside a project folder does not mean the agent has already read or understood everything there.</p>
+        <p>Follow the relationship between each read and the requested change. Reading the README establishes what users currently see; reading the relevant configuration establishes which startup command the project defines. Those two pieces of evidence support a narrow correction. If the agent cannot find a matching command, it should report that gap instead of inventing one. The same inspect-first pattern supports much larger workflows, from auditing a device to researching a large codebase. Here, you can learn it with two files and a question whose answer is visible.</p>
+      </section>
+      <section class="article-section">
+        <h2>3. Keep execution proportional to the task</h2>
+        <p>Once the evidence supports a replacement, the agent can use an editing tool to change the README. This is the key transition from familiar chat to agent work: the proposed answer becomes a modification to your files. Watch for scope expansion at this point. Reformatting the whole document, changing configuration to match the old instructions, or installing packages would turn a documentation correction into a different task. If that happens, redirect the agent to the original boundary and review any additional edits before keeping them.</p>
+        <p>Sub-agents are additional agent workers given narrower assignments by a coordinating agent. They can help separate research, implementation, and review when a project has enough independent work. Large agent workflows also use isolated development environments so concurrent changes stay separate. For this first task, delegation adds little: the coordinating agent would need to explain the assignment and evaluate another worker&#39;s result for a correction you can inspect directly. Keep the work in one agent session so the connection between evidence, decision, and edit remains clear.</p>
+      </section>
+      <section class="article-section">
+        <h2>4. Finish with evidence you can inspect</h2>
+        <p>After the edit, ask for the diff, a comparison showing exactly which lines changed. Confirm that only README.md changed and that the replacement agrees with the configuration the agent read. Then distinguish what was inspected from what was executed. Comparing the command against configuration supports the claim that the documentation matches the project. It does not establish that the application starts successfully. If startup behavior also needs verification, make that an explicit next step with its own boundary.</p>
+        <p>An agent&#39;s ability to run terminal commands makes checking possible, but every command should answer a relevant question. A one-line documentation correction may need only a file comparison; broader code changes may need tests. Ask the agent to report what it checked, the result, and anything still uncertain. Your first task is complete when you can explain why the line changed and what evidence supports it. That observable sequence, inspect, edit, check, is the foundation for trusting an agent with larger assignments.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Define one target file, one intended change, and a visible completion check.</li>
+          <li>Have the agent inspect project evidence before it edits.</li>
+          <li>Review the diff for both correctness and unexpected changes.</li>
+          <li>Separate checks based on reading files from checks based on running commands.</li>
+          <li>Introduce sub-agents when independent work justifies the coordination.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-relfwolf">RelfWolf</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

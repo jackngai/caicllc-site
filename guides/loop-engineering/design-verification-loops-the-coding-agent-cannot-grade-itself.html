@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Verification Loops the Coding Agent Cannot Grade Itself | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Long autonomous coding runs become dependable when the harness owns the evidence, protects the acceptance criteria, and stops repairs that no longer improve the result.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/design-verification-loops-the-coding-agent-cannot-grade-itself.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Design Verification Loops the Coding Agent Cannot Grade Itself | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Long autonomous coding runs become dependable when the harness owns the evidence, protects the acceptance criteria, and stops repairs that no longer improve the result.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/design-verification-loops-the-coding-agent-cannot-grade-itself.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Design Verification Loops the Coding Agent Cannot Grade Itself</h1>
+      <p>Long autonomous coding runs become dependable when the harness owns the evidence, protects the acceptance criteria, and stops repairs that no longer improve the result.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Separate the builder from the acceptance authority</h2>
+        <p>An agent can run overnight and still spend the entire night making its own definition of success easier. The central design requirement is therefore separation of authority: the coding agent changes the implementation; the harness controls what counts as improvement. Compiler feedback and agent-written tests accelerate development, but neither establishes acceptance. A successful build can implement the wrong behavior, and a generated test can preserve the same misunderstanding as the code it exercises.</p>
+        <p>Turn the objective into a versioned acceptance bundle before starting the loop: documented behavior, representative input files, expected outputs, target renders, and explicit tolerances. Mount that bundle read-only in an evaluator environment outside the builder’s writable workspace. The harness must also own test discovery, execution commands, and result collection; protecting test files achieves little if the agent can change which tests run. Let the builder add exploratory tests, but keep those separate from acceptance gates. Public file specifications provide a strong starting answer key. Undocumented compatibility quirks require captured reference behavior, and unsupported areas must remain visible as coverage gaps rather than disappearing behind a green summary.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make acceptance depend on multiple kinds of evidence</h2>
+        <p>Once the acceptance authority is protected, make its evidence difficult to satisfy accidentally. Use specification tests for defined behavior and differential checks for compatibility: feed identical fixtures to the candidate and a reference implementation, then compare the relevant outputs. For a document importer, compare structure, dimensions, text, and rendering independently. Normalize only known irrelevant variation, such as generated identifiers. Broad normalization can erase the exact discrepancy the loop needs to detect. A reference also has bugs, so record whether each check enforces specification compliance or deliberate compatibility.</p>
+        <p>Rendered inspection covers failures that structural assertions miss. Pin viewport, fonts, browser version, animation time, and input state before capturing screenshots. For a scroll-driven site, inspect fixed progress points and the transitions between them; an attractive opening frame says nothing about scrubbing behavior. For generated media, inspect the rendered artifact against the script or timeline, not merely the editable project. Use deterministic comparisons where possible and a separate vision or language evaluator where judgment is necessary. Give that evaluator the target, captured output, and a fixed rubric without the builder’s persuasive account of its work. Require located discrepancies, not general approval. Compiler checks, functional tests, rendering checks, and security scans provide distinct evidence; passing one must not cancel failure in another.</p>
+      </section>
+      <section class="article-section">
+        <h2>Repair against the incumbent, not the last attempt</h2>
+        <p>With those evidence channels established, the repair loop becomes a controlled comparison. Evaluate each candidate from an immutable revision in a fresh environment, and bind every report and artifact to that revision. Return a compact failure packet: failing case identifiers, expected versus observed behavior, relevant diagnostics, and render crops or timestamps. Ask the builder for a bounded repair to that packet. Then rerun the affected checks and the protected regression suite before accepting the candidate. Otherwise, a local fix can quietly move the failure elsewhere.</p>
+        <p>Keep a best-known incumbent and promote candidates only under a predetermined rule. Hard gates, including security and required behavior, cannot be traded for a higher visual score. Within the remaining objectives, require measurable improvement without unacceptable regression. Avoid collapsing everything into one weighted number that lets cosmetic gains hide broken imports. Where model judgments fluctuate, repeat disputed evaluations under the same rubric and treat differences within observed variation as inconclusive. The evaluator may explain a failure, but should not rewrite the target or repair the code. Even a separate model can share the builder’s blind spots, so its verdict supplements executable evidence rather than overruling it.</p>
+      </section>
+      <section class="article-section">
+        <h2>Spend autonomy on progress, then stop</h2>
+        <p>Once promotion is explicit, parallelism and model routing can optimize the search without weakening acceptance. Run independent checks concurrently against the same immutable candidate. Give parallel repair agents isolated branches and distinct failure clusters; combine their changes only through another full evaluation, because individually passing patches can conflict. Route localized compiler and test failures to cheaper models, reserving stronger reasoning for architectural failures or repeated unsuccessful repairs. Route visual assessment to a vision-capable evaluator. Tools connected through MCP still need the same authority boundary: the builder can request artifact generation, while the harness captures and evaluates the resulting artifact.</p>
+        <p>Persist a compact ledger containing revision IDs, acceptance-bundle version, measured results, attempted fixes, rejected hypotheses, and cumulative cost. This lets a restarted agent resume from evidence instead of repeating its history or trusting a stale success narrative. Set limits on spend, elapsed time, and consecutive candidates without meaningful improvement. Count progress against the incumbent, not against an immediately preceding regression, and charge repeated evaluations to the same budget. Stop when all gates pass, the budget expires, or the plateau limit is reached. Preserve the incumbent and emit unresolved failures with their artifacts. An overnight run succeeds by producing a verified result or a precise boundary of what remains unsolved. The harness, rather than the agent’s confidence or persistence, decides which outcome it achieved.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Protect acceptance criteria, test execution, and result collection outside the builder’s writable environment.</li>
+          <li>Combine specification tests, differential checks, rendered inspection, and security scans without allowing one to excuse another.</li>
+          <li>Promote immutable candidates against a best-known incumbent using explicit regression and improvement rules.</li>
+          <li>Parallelize isolated repairs and independent checks, then reverify the combined result.</li>
+          <li>Persist measured evidence and stop on acceptance, budget exhaustion, or a defined improvement plateau.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-theaiexplainer">TheAiExplainer</a> · <a href="/sources.html#creator-matthew-berman">Matthew Berman</a> · <a href="/sources.html#creator-nate-herk-ai-automation">Nate Herk | AI Automation</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a> · <a href="/sources.html#creator-ai-for-humans">AI For Humans</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

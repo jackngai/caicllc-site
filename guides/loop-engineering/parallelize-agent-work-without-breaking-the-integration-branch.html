@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallelize Agent Work Without Breaking the Integration Branch | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Reliable agent parallelism comes from isolating independent changes behind explicit contracts and making integration a serialized, evidence-driven gate.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/parallelize-agent-work-without-breaking-the-integration-branch.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Parallelize Agent Work Without Breaking the Integration Branch | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Reliable agent parallelism comes from isolating independent changes behind explicit contracts and making integration a serialized, evidence-driven gate.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/parallelize-agent-work-without-breaking-the-integration-branch.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Parallelize Agent Work Without Breaking the Integration Branch</h1>
+      <p>Reliable agent parallelism comes from isolating independent changes behind explicit contracts and making integration a serialized, evidence-driven gate.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Partition the dependency graph before launching workers</h2>
+        <p>Parallelize work only when you can specify how its outputs will rejoin. That is the central constraint for an overnight coding harness: worker throughput matters only if the integration branch advances toward the intended outcome. Express the project as a dependency graph whose nodes produce reviewable artifacts and whose edges represent prerequisites. Put scheduling, permissions, retries, and merge eligibility in the harness; leave implementation reasoning inside each worker’s loop. Explicit fan-out and join points make failures attributable instead of turning coordination into another open-ended agent conversation.</p>
+        <p>Partition by dependency and ownership, not by how many agents you can launch. For an API change, first settle the request schema, response schema, error semantics, and compatibility requirement. Then fan out server implementation, client adaptation, and fixtures only where those contracts make the work independent. A client that must discover behavior from unfinished server code is still downstream. Shared migrations, generated clients, dependency lockfiles, and release metadata need an owner and an ordered update path.</p>
+        <p>Give each node a bounded recipe card: starting commit, prerequisites, owned paths, interface contract, required checks, prohibited side effects, escalation conditions, and budget. Define completion as observable behavior, including compatibility and failure cases. &#39;Implement pagination&#39; is insufficient; &#39;accept this cursor format, preserve ordering across equal timestamps, and pass these contract cases&#39; gives the worker a stopping condition and the join an acceptance criterion.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make isolation enforce the partition</h2>
+        <p>Once the graph establishes independence, make that independence real in the execution environment. Create a separate branch and worktree for each worker from the same recorded integration commit. Workers return commits and verification evidence; a single integration owner advances the integration branch. Avoid workers merging one another’s branches opportunistically. That creates undocumented dependencies and makes a successful local test ambiguous: which combination of unfinished work actually passed?</p>
+        <p>A worktree isolates files, not every resource a tool can mutate. Assign separate test databases, temporary directories, service ports, and output locations where required. Treat shared environments, schema registries, deployment targets, and external writes as serialized resources. If isolation is unavailable, represent access as an exclusive scheduling constraint. Likewise, path ownership belongs in a machine-checked diff policy, not merely in instructions. A worker that needs an unowned file should return a proposed contract or scope change rather than silently expanding its task.</p>
+        <p>Keep shared memory under the supervisor’s control. Record task status, accepted contract versions, base commits, artifact references, failed checks, and unresolved decisions in a durable ledger. Workers receive the relevant slice and return structured updates. A compact handoff should identify what changed, the exact revision tested, remaining risks, and the next required action. This preserves continuity across context resets without making every worker consume every other worker’s exploratory transcript.</p>
+      </section>
+      <section class="article-section">
+        <h2>Use the join to prove the combined change</h2>
+        <p>Isolation makes worker results attributable, but it does not establish that they compose. At the join, first check each result against its recipe card: allowed paths, contract version, prerequisites, and evidence tied to the submitted commit. Then apply eligible changes in dependency order to a disposable integration candidate. A clean Git merge establishes textual compatibility only. Two patches can merge cleanly while disagreeing about defaults, transaction boundaries, retries, or error handling.</p>
+        <p>Run verification in increasing cost order: diff and ownership checks, compilation or static checks, contract tests, then behavior tests spanning the changed components. For the pagination example, test the server and client together against tied sort keys, empty pages, and invalid cursors. Define these acceptance cases before delegation where possible, so workers cannot quietly redefine success around their implementation. Use agent judgment to investigate unclear failures, while deterministic checks gate properties that can be tested directly.</p>
+        <p>When a join fails, route the failure according to its cause. An implementation defect returns to its owner with the failing candidate revision and reproduction. An interface disagreement returns to the supervisor for a contract decision, followed by revalidation of affected dependents. A shared-state collision requires changing the execution arrangement. Bound retries and stop repeated identical failures. Advance the integration branch only to the verified candidate; if its base has moved, rebuild and recheck the candidate against the new base.</p>
+      </section>
+      <section class="article-section">
+        <h2>Optimize for accepted work, then let the loop run</h2>
+        <p>With a trustworthy join, longer autonomy becomes a scheduling problem with explicit limits. The supervisor repeatedly selects ready nodes, dispatches workers, collects evidence, and integrates accepted results. A blocked node should suspend its dependents while unrelated ready work continues. Persist the reason for the block and the decision required. Reserve human checkpoints for specified approval boundaries or unresolved intent; do not let workers invent product policy merely to keep the overnight run moving.</p>
+        <p>Route models by uncertainty and consequence. Use stronger reasoning for graph decomposition, ambiguous contracts, and cross-component failures; use cheaper execution for bounded changes with stable interfaces and decisive tests. Start with deterministic tools when they can answer the question. Cap worker count, tokens, elapsed time, and repair attempts at both task and run level. Measure cost per accepted integrated change alongside join failure rate and repair time. Faster workers that create more integration repair are not a throughput improvement.</p>
+        <p>After a successful run, preserve the proven recipe, checks, and routing rules as a reusable skill. The final report should identify the integrated revision, passed acceptance evidence, blocked requirements, and unspent or exhausted budget. The loop ends when the requested outcome is verified, not when every worker declares itself finished. Parallelism is reliable when independent reasoning fans out freely and shared decisions converge through one controlled integration path.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Partition work by dependencies and ownership before choosing worker count.</li>
+          <li>Give every worker a fixed base, isolated resources, an interface contract, and observable completion criteria.</li>
+          <li>Keep shared decisions and integration-branch writes under one supervisor.</li>
+          <li>Verify the combined candidate; clean merges and passing worker tests do not prove integration.</li>
+          <li>Optimize cost per accepted integrated change, with bounded retries and explicit stop conditions.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a> · <a href="/sources.html#creator-ai-news-strategy-daily-nate-b-jones">AI News &amp; Strategy Daily | Nate B Jones</a> · <a href="/sources.html#creator-matthew-berman">Matthew Berman</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

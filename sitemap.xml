@@ -836,26 +836,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://caicllc.com/guides/prompt-engineering/write-a-clear-brief-for-your-first-prompt.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/prompt-engineering/ask-ai-to-interview-you-before-it-drafts.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/prompt-engineering/use-a-writing-sample-to-show-your-preferred-style.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/prompt-engineering/fix-a-draft-with-specific-follow-up-feedback.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://caicllc.com/guides/prompt-engineering/check-the-facts-that-your-decision-depends-on.html</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.6</priority>
@@ -866,62 +846,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://caicllc.com/guides/agents-and-subagents/give-your-coding-agent-a-small-testable-first-task.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://caicllc.com/guides/agents-and-subagents/set-permissions-before-the-agent-starts.html</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://caicllc.com/guides/agents-and-subagents/give-the-agent-useful-project-context.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-it.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/agents-and-subagents/connect-one-external-tool-with-mcp.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://caicllc.com/guides/agents-and-subagents/delegate-one-bounded-task-to-a-sub-agent.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/turn-project-intent-into-a-completion-contract.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/build-a-harness-that-survives-an-overnight-run.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/make-verification-drive-the-repair-loop.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/parallelize-work-without-losing-integration-correctness.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/persist-memory-without-accumulating-bad-instructions.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://caicllc.com/guides/loop-engineering/route-models-against-a-cost-per-verified-result-budget.html</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.6</priority>
   </url>
@@ -957,6 +887,76 @@
   </url>
   <url>
     <loc>https://caicllc.com/insights/choose-ai-by-cost-per-accepted-result.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/prompt-engineering/write-a-clear-brief-before-you-ask.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/prompt-engineering/ask-ai-to-interview-you-when-you-feel-stuck.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/prompt-engineering/give-ai-a-writing-sample-to-match-your-voice.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/prompt-engineering/improve-a-draft-with-specific-feedback.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/agents-and-subagents/your-first-agent-task-make-one-small-file-change.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/agents-and-subagents/give-the-agent-a-short-project-brief.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-done.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/agents-and-subagents/connect-one-external-service-with-mcp.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/turn-project-intent-into-an-executable-acceptance-contract.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/build-a-harness-that-resumes-safely-after-failure.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/design-verification-loops-the-coding-agent-cannot-grade-itself.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/parallelize-agent-work-without-breaking-the-integration-branch.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/distill-session-history-into-versioned-project-memory.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://caicllc.com/guides/loop-engineering/route-models-against-a-cost-per-verified-task-budget.html</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
   </url>

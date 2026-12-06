@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn Project Intent into an Executable Acceptance Contract | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="An unattended agent needs a versioned acceptance contract that connects project intent to executable evidence, bounded authority, and a stopping condition it cannot quietly redefine.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-an-executable-acceptance-contract.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Turn Project Intent into an Executable Acceptance Contract | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="An unattended agent needs a versioned acceptance contract that connects project intent to executable evidence, bounded authority, and a stopping condition it cannot quietly redefine.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-an-executable-acceptance-contract.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Turn Project Intent into an Executable Acceptance Contract</h1>
+      <p>An unattended agent needs a versioned acceptance contract that connects project intent to executable evidence, bounded authority, and a stopping condition it cannot quietly redefine.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Make intent a reviewable contract</h2>
+        <p>Long autonomous runs become useful when the agent can determine whether it has delivered the intended outcome without inventing its own definition of success. The central artifact is an acceptance contract: requirements, fixtures, exclusions, and approval boundaries that remain authoritative across implementation attempts and context resets. Build it before launching the overnight loop. Otherwise, each recovery from a failed test or unavailable dependency becomes an opportunity to reinterpret the assignment.</p>
+        <p>Start with agent-led discovery focused on decisions that would change acceptance. For an account-export feature, ask whether exports include archived records, which roles can request them, what happens when authorization changes during processing, and whether delivery means a downloadable artifact or an email. Resolve those questions into a dedicated feature directory containing intent.md, spec.md, and plan.md. Intent records the outcome and trade-offs; spec assigns stable requirement IDs and observable acceptance conditions; plan maps execution tasks to those IDs. Version the chain together. Record explicit exclusions, such as scheduling recurring exports, so an execution agent cannot convert adjacent usefulness into additional scope.</p>
+      </section>
+      <section class="article-section">
+        <h2>Turn each requirement into an evidence obligation</h2>
+        <p>Once intent has stable identifiers, make every requirement demand evidence. A useful specification entry includes the triggering state, action, expected observation, verification method, and relevant exclusion. For example, EXPORT-07 could require that a user whose access was revoked cannot retrieve a previously generated export. Its fixture needs two identities, a completed export, a permission change, and an attempted retrieval. A successful download in the happy path says nothing about this requirement.</p>
+        <p>Keep acceptance fixtures separate from implementation convenience. The agent may add unit tests freely, but changing the expected result of an acceptance fixture changes the contract and needs review. Pair behavioral checks with browser evidence where the outcome is visible: a screenshot or recording can establish that the export is discoverable and its error state understandable, while an authorization check establishes that access is actually denied. Neither substitutes for the other. Define evidence freshness against the implementation revision being evaluated, and require an explicit disposition for checks that cannot run. An unavailable browser or broken test service leaves a requirement unverified; it does not turn a weaker observation into proof.</p>
+      </section>
+      <section class="article-section">
+        <h2>Encode authority before distributing work</h2>
+        <p>Evidence obligations define success, but the agent also needs a boundary around how it may pursue that success. Attach a recipe card to each delegated task: requirement IDs, permitted data and tools, allowed mutations, required evidence, error handling, and approval triggers. Classify actions by their actual consequences. Editing an isolated branch is usually reversible; deleting production records or sending an external notification can create consequences that a code rollback cannot undo. Specify these boundaries as concrete actions and environments, rather than asking the model to decide whether something feels risky.</p>
+        <p>The supervisor can then distribute work without distributing permission to redefine the project. Parallelize tasks with distinct write surfaces and compatible dependencies, such as implementing export generation and preparing an independent acceptance review. When both require changes to the same schema, establish ownership and sequencing first. A worker encountering an approval boundary should return the proposed action, affected requirement, supporting evidence, and the decision needed. The supervisor records that blocked dependency and continues unrelated work. Waiting for approval becomes a tracked project state instead of a reason to stall every worker or improvise around the boundary.</p>
+      </section>
+      <section class="article-section">
+        <h2>Preserve decisions across retries and handoffs</h2>
+        <p>That supervisor only remains reliable if its memory preserves the contract and the reasons behind current state. Persist structured handoffs rather than relying on accumulated conversation: contract revision, implementation revision, requirement status, evidence locations, unresolved decisions, and failed approaches with their observed failure modes. Keep accepted decisions separate from worker hypotheses. A speculative explanation copied into a summary must not become an authoritative requirement when the next agent starts with a fresh context window.</p>
+        <p>Use independent review against the same contract to challenge implementation claims. The reviewer receives the specification and evidence, then checks whether the observations support each requirement, including exclusions and boundary cases. Route routine execution and evidence collection to less expensive models where they perform reliably; reserve stronger reasoning for ambiguous requirements, conflicting evidence, and consequential decisions. This is a harness policy to evaluate, not an assumption that model size guarantees judgment. Bound retries and expenditure per task, and escalate repeated failures with their evidence. Budget exhaustion should produce a precise incomplete handoff, never an incentive to weaken acceptance.</p>
+      </section>
+      <section class="article-section">
+        <h2>Stop on verified acceptance, or report the exact gap</h2>
+        <p>With authority, memory, and evidence tied to one revision, the stopping condition can be explicit. The supervisor declares completion only when every mandatory requirement has current supporting evidence, independent review has no unresolved acceptance objections, exclusions remain intact, and required approvals have been obtained. Distinguish implementation completion from authorization to release. A feature can be verified and ready while deployment remains blocked by a deliberate approval boundary.</p>
+        <p>Return a compact acceptance report mapping requirement IDs to results and evidence, followed by unresolved decisions or authorized exceptions. Feed newly discovered edge cases into reusable workflow instructions, but review them before changing future acceptance expectations. The point of the contract is to preserve human judgment through autonomous execution. An overnight run succeeds when it delivers the agreed outcome with defensible proof, or stops with an exact account of what prevents acceptance.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Version intent, specification, and execution plan together, with stable requirement IDs and explicit exclusions.</li>
+          <li>Treat acceptance-fixture changes as contract changes, not routine implementation edits.</li>
+          <li>Give each worker concrete permissions, evidence obligations, and approval triggers.</li>
+          <li>Persist decisions, evidence, and failed approaches separately from agent hypotheses.</li>
+          <li>Declare completion from verified requirements; report approval blocks and budget exhaustion as distinct incomplete states.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-rob-shocks">Rob Shocks</a> · <a href="/sources.html#creator-ai-news-strategy-daily-nate-b-jones">AI News &amp; Strategy Daily | Nate B Jones</a> · <a href="/sources.html#creator-austin-marchese">Austin Marchese</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

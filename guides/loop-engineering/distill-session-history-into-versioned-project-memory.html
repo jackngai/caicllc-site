@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distill Session History into Versioned Project Memory | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Treat project memory as a reviewed, versioned build artifact derived from session evidence, so autonomous agents inherit useful decisions without inheriting every mistake.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/distill-session-history-into-versioned-project-memory.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Distill Session History into Versioned Project Memory | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Treat project memory as a reviewed, versioned build artifact derived from session evidence, so autonomous agents inherit useful decisions without inheriting every mistake.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/distill-session-history-into-versioned-project-memory.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Distill Session History into Versioned Project Memory</h1>
+      <p>Treat project memory as a reviewed, versioned build artifact derived from session evidence, so autonomous agents inherit useful decisions without inheriting every mistake.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Separate what happened from what should govern</h2>
+        <p>Long-running agents need continuity, but making session history persistent does not make it trustworthy. A transcript contains failed hypotheses, temporary workarounds, obsolete requirements, and instructions that applied to one task. The central design rule is simple: execution history is evidence, while durable memory is a reviewed interpretation of that evidence. An overnight coding loop should produce logs freely; it should not freely convert its own behavior into instructions for future runs. Otherwise, one mistaken implementation can become the precedent that makes the next agent repeat it more confidently.</p>
+        <p>Organize persistence into distinct layers. Keep transcripts, command results, and test evidence as execution records. Keep requirements in an artifact chain such as intent.md, spec.md, and plan.md, where downstream agents can recover the objective without reconstructing a conversation. Maintain durable project decisions separately, with narrowly scoped operating instructions near the code they govern. Reserve CLAUDE.md for guidance that actually applies across the project. For localized .rules files, explicitly configure how the harness discovers and loads them; a filename alone is not an enforcement mechanism. This separation lets an agent retain the reason for a decision without loading the entire history that produced it.</p>
+      </section>
+      <section class="article-section">
+        <h2>Distill evidence into candidates, not immediate policy</h2>
+        <p>Once those layers exist, distillation becomes a bounded maintenance job rather than another open-ended conversation. Give the distiller a transcript interval, the current memory revision, and the relevant intent, specification, and plan. Its output should be a candidate patch plus a Memory Improvement Overview, not direct edits to active instructions. A useful sequence is extraction, comparison against existing memory, conflict detection, and patch generation. Scheduling analysis separately from application creates space for review and prevents a late-night failure from silently rewriting tomorrow&#39;s operating procedure.</p>
+        <p>Make each candidate independently reviewable. Record an identifier, proposed statement, target scope, source session and evidence location, applicable code revision, rationale, and a review trigger. Distinguish an observed fact from a proposed instruction: “this browser test failed on this revision” does not establish “never use this component.” Promote the smallest supported lesson instead, such as requiring a particular acceptance check for changes to that component. Deduplicate by meaning and applicability, not matching sentences. Two differently worded entries may encode the same constraint; two similar entries may legitimately govern different packages. When a candidate conflicts with current intent, flag the contradiction for resolution. Do not let transcript recency outrank the project&#39;s stated objective.</p>
+      </section>
+      <section class="article-section">
+        <h2>Verify memory changes as changes to agent behavior</h2>
+        <p>Because a candidate instruction changes future execution, reviewing its wording is insufficient. Review its behavioral consequence. For each proposed rule, identify a representative task it should improve, the evidence that justifies it, and situations where applying it would be wrong. A workaround for a missing capability should carry a review trigger tied to that capability becoming available. A decision tied to an older specification should be reconsidered when that specification changes. Expiry should trigger reevaluation or removal from active context, rather than silently asserting that the opposite is now true.</p>
+        <p>Use an independent agent thread to inspect the candidate patch against the source artifacts and evidence. Independence helps challenge the implementation agent&#39;s explanation, but it does not replace verification. Where the proposed memory concerns UI behavior, attach browser screenshots or video alongside the relevant acceptance results. Where it concerns a workflow, exercise a representative task under the proposed instructions and inspect whether the agent still follows intent. Present additions, replacements, removals, conflicts, and unresolved questions in the overview for human approval. Apply the approved patch in a versioned commit with its provenance. Keep memory changes distinct from implementation changes where practical, so a harmful instruction can be reverted without undoing working code.</p>
+      </section>
+      <section class="article-section">
+        <h2>Bound the maintenance loop before scaling it</h2>
+        <p>With promotion controlled, parallelism can accelerate analysis without creating competing sources of truth. Partition extraction by session or project area, then send candidates through one reconciliation step against a fixed memory revision. Workers should propose changes, not independently rewrite shared guidance. If the memory revision changes before application, reconcile again instead of blindly applying an older patch. The same principle supports handoffs during autonomous execution: each worker receives the relevant intent, spec, plan, and scoped memory, while execution evidence accumulates separately for later distillation.</p>
+        <p>Control cost by processing new session ranges, comparing candidates against a compact memory index, and setting a reviewable limit on each batch. If routing across models, use cheaper passes for locating evidence and grouping possible duplicates; reserve stronger reasoning for ambiguous scope, contradictions, and behavioral review. A cheaper model&#39;s summary should never replace access to the underlying evidence. Track memory growth, duplicate proposals, rejected rules, and recurring failures after promotion. Growth without fewer repeated mistakes is a signal to prune or narrow instructions. Persistent markdown provides continuity, but disciplined maintenance makes that continuity useful: the autonomous loop can keep executing overnight because it carries forward reviewed decisions, while its mistakes remain evidence to investigate rather than policy to obey.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Keep execution records, intent artifacts, durable decisions, and scoped instructions separate.</li>
+          <li>Distillation should produce a candidate patch with provenance, scope, and review triggers.</li>
+          <li>Verify what a memory change makes agents do, not just whether its wording sounds reasonable.</li>
+          <li>Parallelize extraction, then reconcile and approve updates against one memory revision.</li>
+          <li>Measure memory by reduced recurring failures, not by accumulated text.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-austin-marchese">Austin Marchese</a> · <a href="/sources.html#creator-rob-shocks">Rob Shocks</a> · <a href="/sources.html#creator-julie-kaiser">Julie Kaiser</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

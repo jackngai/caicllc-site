@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Set Permissions Before the Agent Starts | Agents &amp; Sub-Agents | Calibrated AI</title>
-  <meta name="description" content="Give your coding agent room to work by enforcing where it can act, what it can access, and which decisions still require your approval.">
+  <meta name="description" content="Give your coding agent enough access to finish the job, with enforced boundaries that keep consequential actions under your control.">
   <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/set-permissions-before-the-agent-starts.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Calibrated AI Consulting">
   <meta property="og:title" content="Set Permissions Before the Agent Starts | Agents &amp; Sub-Agents | Calibrated AI">
-  <meta property="og:description" content="Give your coding agent room to work by enforcing where it can act, what it can access, and which decisions still require your approval.">
+  <meta property="og:description" content="Give your coding agent enough access to finish the job, with enforced boundaries that keep consequential actions under your control.">
   <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/set-permissions-before-the-agent-starts.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
     <div class="container">
       <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
       <h1>Set Permissions Before the Agent Starts</h1>
-      <p>Give your coding agent room to work by enforcing where it can act, what it can access, and which decisions still require your approval.</p>
-      <p class="post-date">Updated November 29, 2026</p>
+      <p>Give your coding agent enough access to finish the job, with enforced boundaries that keep consequential actions under your control.</p>
+      <p class="post-date">Updated December 6, 2026</p>
     </div>
   </section>
 
@@ -59,33 +59,33 @@
     <div class="container">
       <article class="prose">
       <section class="article-section">
-        <h2>1. Turn your instructions into enforceable boundaries</h2>
-        <p>Before your first coding-agent session, decide what the agent is allowed to do and enforce those limits through its environment and tool permissions. A chat assistant mostly gives you text to act on. A coding agent uses tools, capabilities such as reading files, editing code, and running terminal commands, to act directly. That makes “please stay in this folder” an instruction, not a security boundary. If its tools can reach other folders, the instruction alone does not prevent access.</p>
-        <p>Start with one project and a bounded task, such as fixing a bug and running its tests. Configure the available controls to restrict file access to the necessary workspace and command access to the work required. Check what those controls actually enforce: a scope check that accepts a project name is insufficient if the resulting command can operate elsewhere. Keep project instructions for goals and working conventions; use execution restrictions for limits that must hold even when the agent misunderstands.</p>
+        <h2>1. Turn the task into an access boundary</h2>
+        <p>Before your first agent run, decide what the agent can actually do. A coding agent uses tools, such as file readers, editors, a terminal, and service connections, to act on your computer or connected accounts. A chat response proposes a command; an agent may execute it. That difference makes permissions part of setting up the task. Instructions describe what you want. Enforced permissions determine what remains possible when the agent misunderstands, overlooks a rule, or makes a poor decision.</p>
+        <p>Start with one bounded job: “Fix the search filter in this project and run its tests.” Translate that into access: read and edit the project, run the relevant tests, and use only the services the task requires. Leave unrelated folders, production credentials, and publishing access out. Context is the information the agent receives while working, including your request, project instructions, and tool results. Keep that information focused, but remember that withholding information is different from blocking access. A secret omitted from your prompt may still be readable through a terminal.</p>
       </section>
       <section class="article-section">
-        <h2>2. Keep sensitive access outside the workspace</h2>
-        <p>Once you have bounded the workspace, inspect what you are putting inside it. An isolated environment offers little protection for a credential you deliberately make available there. Credentials are keys or tokens that let software access another system. Keep production credentials, build secrets, and unrelated customer data out of the agent’s reach unless the task requires them. For a first session, choose work that can be completed without access to live services.</p>
-        <p>When access is necessary, limit both its authority and its lifetime. Prefer a short-lived credential with only the permissions needed for the task over a reusable administrative key. Know how to revoke it and any access tokens already issued through it. A sandbox, an environment that restricts the agent’s access to the surrounding system, adds another boundary. However, isolation does not automatically mean that data stays local, disappears afterward, or cannot leave through the network. Check those properties separately rather than assuming that “sandboxed” covers them.</p>
+        <h2>2. Enforce the boundary where actions happen</h2>
+        <p>Once you know the required access, apply it through the agent’s permission settings and execution environment. A sandbox is an isolated environment that limits what a program can reach. Use one to restrict file access to the working project, and inspect command and network permissions separately. A narrow file-editing tool provides little protection if an unrestricted terminal can read other folders or send their contents elsewhere. The boundary must apply to executed commands and outbound connections, not just the agent’s stated plan.</p>
+        <p>Service connections need the same treatment. MCP, short for Model Context Protocol, is a way agents connect to tools and data sources. A connected service may expose reading, writing, or administrative capabilities; enabling the connection does not make every capability appropriate. Give it only the account permissions needed for this job. Prefer narrowly scoped, short-lived credentials over permanent cloud or build-system keys. Where supported, allow outbound traffic only to required destinations. These restrictions can interrupt legitimate work, but an interruption reveals a specific access need you can evaluate instead of granting broad access in advance.</p>
       </section>
       <section class="article-section">
-        <h2>3. Put approval where consequences increase</h2>
-        <p>With files and credentials constrained, decide which actions can proceed automatically. Use reversibility as your starting test: if the agent gets this wrong, can you reliably restore the previous state? Editing a recoverable project file can usually receive more autonomy than deleting shared data, sending customer messages, or transferring sensitive information. Require approval for consequential actions, and block actions the task never needs. Review the configured permissions before starting, rather than relying on the agent to remember to ask.</p>
-        <p>Network access deserves particular attention because an otherwise ordinary command can send information elsewhere. Where supported, restrict outbound connections to approved destinations and require a checkpoint before an external request proceeds. The checkpoint should make the destination, purpose, and data being sent understandable. This creates friction, so reserve repeated human decisions for meaningful changes in risk. An automatic approval model or a second monitoring agent can help inspect requests, but both can make mistakes. Keep hard tool and network restrictions underneath that judgment.</p>
+        <h2>3. Put approval at the point of consequence</h2>
+        <p>With hard limits established, choose which permitted actions can proceed automatically and which need your approval. Use reversibility as the first test. Editing recoverable local files and running understood tests are reasonable candidates for autonomy. Publishing a customer-facing change, deleting data without a recovery path, sending bulk messages, or transferring sensitive information deserves a checkpoint. Judge the effect, not the command’s familiar name: a script called “test” could still contact a live service.</p>
+        <p>Require approval before execution, when you can inspect the destination, affected data, and expected result. For a first project, a useful arrangement is automatic local edits and checks, approval for new external access, and no production administration. Keep forbidden actions blocked through permissions even if an automatic approval system is available. Such a system is another fallible judgment layer. A monitoring or “sentinel” agent that examines outgoing data can add scrutiny, but it should supplement isolation and network restrictions rather than become the only thing preventing disclosure.</p>
       </section>
       <section class="article-section">
-        <h2>4. Preserve the boundary when work is delegated</h2>
-        <p>Those same limits must hold when the agent gets help. A sub-agent is another agent session assigned part of the job, such as investigating a test failure or reviewing a change. Its context is the information it receives to do that work, including instructions, files, and findings. Give it the relevant material and only the access its assignment needs. Delegation should divide the work without creating a route around the original restrictions. Check worker permissions instead of assuming they match the coordinator’s.</p>
-        <p>Apply the same scrutiny when connecting additional tools. MCP, the Model Context Protocol, lets an agent connect to tools and data sources; it is not itself an approval policy. Before enabling a connection, inspect what access it exposes. Then define completion in observable terms, such as a specific bug fixed and relevant tests passing, and require actual results. A fresh reviewer session can compare the changes with the original brief, with human review scaled to the consequences. The finished setup should let routine work move forward while keeping sensitive access and consequential actions behind boundaries the agent cannot simply choose to ignore.</p>
+        <h2>4. Keep delegation inside the same limits</h2>
+        <p>Those limits must also hold when the agent delegates. A sub-agent is a separate agent session assigned part of the work, such as inspecting tests or reviewing a change. Delegation can make a larger task manageable, but a worker should not gain broader access simply because the coordinator assigned it a job. Before enabling delegation, check which tools and permissions workers receive. Give each worker a bounded assignment and only the access it needs; if you cannot establish those limits, keep the first run in one session.</p>
+        <p>Finally, define what completion looks like before starting: the filter behaves as requested, relevant tests pass, and the changes are available for inspection. Require actual check results, then use a fresh reviewer session to compare the work with the original brief. Increase human review as consequences increase, especially before customer-facing, financial, or legal actions. Review establishes whether the result is acceptable; permissions control what can happen along the way. Your agent can work independently because its authority is bounded, with consequential decisions returning to you before they take effect.</p>
       </section>
       <section class="article-section">
         <h2>Key takeaways</h2>
         <ul class="takeaways">
-          <li>Enforce folder, command, and network limits through permissions, not prompt instructions alone.</li>
-          <li>Keep unnecessary secrets out of reach; use narrowly scoped, short-lived credentials when access is required.</li>
-          <li>Automate recoverable work and require approval for consequential actions.</li>
-          <li>Check the permissions exposed to every sub-agent and connected tool.</li>
-          <li>Require evidence of completion and scale human review to the consequences of failure.</li>
+          <li>Translate each task into explicit file, command, service, and network access.</li>
+          <li>Enforce restrictions at execution boundaries; prompt instructions alone cannot contain an agent.</li>
+          <li>Automate recoverable work and require approval before consequential actions.</li>
+          <li>Keep sub-agents within verified permission limits.</li>
+          <li>Require evidence of completion and scale human review to the consequences.</li>
         </ul>
       </section>
       <aside class="article-credits">

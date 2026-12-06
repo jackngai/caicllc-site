@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build a Harness That Resumes Safely After Failure | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Make autonomous execution recoverable by persisting intent, reconciling effects, and enforcing every resumed action through a durable state machine.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/build-a-harness-that-resumes-safely-after-failure.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Build a Harness That Resumes Safely After Failure | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Make autonomous execution recoverable by persisting intent, reconciling effects, and enforcing every resumed action through a durable state machine.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/build-a-harness-that-resumes-safely-after-failure.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Build a Harness That Resumes Safely After Failure</h1>
+      <p>Make autonomous execution recoverable by persisting intent, reconciling effects, and enforcing every resumed action through a durable state machine.</p>
+      <p class="post-date">Updated December 6, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Make the harness own execution</h2>
+        <p>An overnight agent becomes dependable when restarting it means recovering a workflow, not asking a model to remember what happened. The central design rule is simple: the model proposes work; the harness owns transitions, durable evidence, and permission to execute. Build an explicit graph around that boundary. Reasoning belongs inside bounded nodes, while deterministic code decides whether prerequisites hold, whether a result is verified, and which transition is legal next.</p>
+        <p>Represent each node with states such as READY, RUNNING, VERIFYING, SUCCEEDED, RETRY_WAIT, and BLOCKED. Persist a run ID, node ID, input fingerprint, workflow and skill versions, attempt count, output reference, and verification evidence. Commit transitions durably before scheduling dependent work. A restarted worker must claim persisted work rather than reconstruct a plan from conversation history. Pin skill versions for active runs: centralized skill updates simplify maintenance, but silently changing instructions halfway through recovery changes the meaning of an existing checkpoint.</p>
+      </section>
+      <section class="article-section">
+        <h2>Checkpoint intent before crossing the side-effect boundary</h2>
+        <p>Once transitions are explicit, the difficult boundary is the gap between an external action and its local checkpoint. A request can succeed remotely while the worker dies before recording success. Saving tool responses alone cannot resolve that ambiguity. Before issuing a mutation, persist an action record containing its logical identity, normalized arguments, target, and expected postcondition. Derive an idempotency key from the logical action, not the attempt number, and reuse it across retries wherever the destination supports deduplication.</p>
+        <p>When native idempotency is unavailable, recovery must reconcile external state before repeating the action. For a pull request, look for the intended head branch and target repository; for a document update, compare the expected content or revision. Persist returned identifiers and enough response data to support verification. A timeout means UNKNOWN, not FAILED. If the destination offers neither reliable deduplication nor a trustworthy way to inspect the outcome, transition to BLOCKED. No local checkpoint scheme can promise duplicate-free external effects across that boundary without cooperation from the destination.</p>
+      </section>
+      <section class="article-section">
+        <h2>Verify outcomes before allowing the graph to advance</h2>
+        <p>Reconciliation determines what happened; verification determines whether it satisfies the project. Define postconditions before execution and make them executable wherever possible. A successful tool call proves transport success, not task completion. For a repository change, verification might require the intended diff, relevant tests, and a matching commit identifier. For a browser workflow, inspect the resulting application record rather than trusting a completed click sequence. Store evidence with the checkpoint so downstream nodes consume established facts instead of the acting model&#39;s confidence.</p>
+        <p>Route failures by class. Retry a transient connection error with capped backoff; route an incorrect artifact through a bounded repair cycle; block on missing authority or an ambiguous mutation. Persist retry counters and deadlines so a process restart cannot reset them. Apply limits at the action, node, and run levels, including elapsed time and token or spend budgets. Repeating the same failed verification without new evidence should exhaust a repair allowance. BLOCKED is a recoverable state containing the reason, relevant evidence, and precise condition needed to resume.</p>
+      </section>
+      <section class="article-section">
+        <h2>Parallelize around durable evidence, not shared conversation</h2>
+        <p>With verified checkpoints in place, parallelism can reduce latency without multiplying uncertainty. Fan out independent analysis, searches, or checks into separately checkpointed branches. Give each branch a narrow responsibility and explicit inputs. Avoid concurrent mutations to the same target; serialize them or require a revision precondition that rejects stale writes. Protect worker claims with leases and reject stale owners at checkpoint commit. For external mutations, lease ownership alone is insufficient: the action still needs deduplication or reconciliation if an old worker continues after losing its lease.</p>
+        <p>Join only the required branch results for the same input revision, and specify what happens when one branch blocks. Preserve completed branches rather than rerunning the whole fan-out. Shared memory should hold artifact references, decisions, unresolved conditions, and provenance, with conversation summaries serving as context rather than execution authority. This also creates a useful model-routing boundary: use deterministic logic for state checks, a cheaper model for bounded classification, and stronger reasoning for ambiguous repairs. Budget those routes explicitly; recovery should reload relevant evidence, not replay an entire transcript through the most expensive model.</p>
+      </section>
+      <section class="article-section">
+        <h2>Resume under current authority and prove recovery works</h2>
+        <p>Durable evidence does not preserve authorization. On every resumed action, obtain a valid short-lived identity and enforce scope at the infrastructure boundary. Keep access policy in version-controlled configuration with review, and use just-in-time authorization for sensitive operations. An expired grant should move the node into an authorization-blocked state, not trigger credential hunting or broader fallback access. Keep proxy or session audit records independent of the agent&#39;s own account. Persist the evidence needed for recovery without storing credentials in checkpoints.</p>
+        <p>Before trusting unattended execution, run an end-to-end spike and deliberately interrupt it before a tool call, after remote success but before checkpointing, and during verification. Confirm that recovery reconciles effects, retains completed branches, respects exhausted budgets, and stops when permissions expire. A persistent cloud computer improves availability when missed runs justify its operational cost, but it does not replace these semantics. The finished harness should answer three questions after any interruption: what is proven complete, what remains uncertain, and what action is currently authorized. Safe autonomy follows from those answers surviving the worker.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Persist workflow state and pin execution versions so restarts recover work instead of reconstructing intent.</li>
+          <li>Record mutation intent before execution; deduplicate or reconcile uncertain outcomes before retrying.</li>
+          <li>Advance only on verified postconditions, with retry and spend limits that survive restarts.</li>
+          <li>Checkpoint parallel branches independently and join results against the same input revision.</li>
+          <li>Revalidate infrastructure permissions on resume and test failures at external side-effect boundaries.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a> · <a href="/sources.html#creator-austin-marchese">Austin Marchese</a> · <a href="/sources.html#creator-matt-johansen">Matt Johansen</a> · <a href="/sources.html#creator-nate-herk-ai-automation">Nate Herk | AI Automation</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

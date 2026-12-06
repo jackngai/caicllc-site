@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Delegate One Bounded Task to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI</title>
-  <meta name="description" content="Make your first delegation a narrow research assignment with explicit context, a checkable result, and a main agent responsible for verifying what comes back.">
+  <meta name="description" content="Make your first sub-agent useful by giving it one narrow job, an explicit file boundary, and a report the main agent must check before accepting the work.">
   <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/delegate-one-bounded-task-to-a-sub-agent.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Calibrated AI Consulting">
   <meta property="og:title" content="Delegate One Bounded Task to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI">
-  <meta property="og:description" content="Make your first delegation a narrow research assignment with explicit context, a checkable result, and a main agent responsible for verifying what comes back.">
+  <meta property="og:description" content="Make your first sub-agent useful by giving it one narrow job, an explicit file boundary, and a report the main agent must check before accepting the work.">
   <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/delegate-one-bounded-task-to-a-sub-agent.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
     <div class="container">
       <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
       <h1>Delegate One Bounded Task to a Sub-Agent</h1>
-      <p>Make your first delegation a narrow research assignment with explicit context, a checkable result, and a main agent responsible for verifying what comes back.</p>
-      <p class="post-date">Updated November 29, 2026</p>
+      <p>Make your first sub-agent useful by giving it one narrow job, an explicit file boundary, and a report the main agent must check before accepting the work.</p>
+      <p class="post-date">Updated December 6, 2026</p>
     </div>
   </section>
 
@@ -59,38 +59,38 @@
     <div class="container">
       <article class="prose">
       <section class="article-section">
-        <h2>1. Separate one question from the larger job</h2>
-        <p>The useful unit of delegation is one question whose answer the main agent can check. A coding agent is an AI that can use tools, such as reading files, editing code, and running terminal commands. A sub-agent is a separate AI worker assigned part of the job. Start by asking that worker to investigate something, while keeping decisions and implementation with the main agent. This gives you a manageable way to learn delegation without having several workers changing your project at once.</p>
-        <p>Suppose you want to add a password-reset feature to a small application. Before editing anything, the main agent needs to understand how the application sends email. That is a suitable assignment: find the existing email-sending path, identify its configuration, and report relevant tests. “Build password reset” is too broad for this first exercise because it bundles research, design, implementation, and verification. The research question has a clear boundary and produces useful evidence even if you later change the implementation plan.</p>
+        <h2>1. Pick a task you can judge</h2>
+        <p>The useful unit of delegation is a bounded task with a checkable result. A coding agent is an AI session that can use tools, such as reading files, editing code, and running terminal commands. A sub-agent is a separate agent session assigned part of that work. Your main agent coordinates the assignment and reviews what comes back. Start with one worker and one task so you can see whether delegation actually helps.</p>
+        <p>Choose work whose boundaries you can describe before execution. For example, ask a worker to add tests for three documented input cases in one existing test file. Avoid an assignment like “improve input validation,” which leaves the worker to decide what behavior, files, and architecture should change. A good first task has a specific question, a small area of responsibility, and an observable finish: the requested cases are covered, the relevant tests run, and the results are reported. If you cannot explain how you will judge completion, narrow the task before delegating it.</p>
       </section>
       <section class="article-section">
-        <h2>2. Give the worker a complete brief</h2>
-        <p>Once you have isolated the question, supply the information needed to answer it. Context means the instructions, conversation, files, and other information available to an agent. A separate worker may not receive everything you told the main agent, so make its assignment understandable on its own. Include the larger goal, the specific question, where to look, what actions are allowed, and the required output. This small brief is the worker’s recipe for completing the assignment.</p>
-        <p>Tell the main agent: “Delegate one research task to a sub-agent. We are considering password reset and need to understand the existing email system. Have it inspect the application source, configuration examples, and relevant tests. It may read files and search the repository, but must not edit files, install packages, send email, or access live services. Ask it to return the email entry point and calling path, required configuration variable names without secret values, relevant test locations, and unresolved questions. Every finding must include a file path and supporting location. If it cannot find something, it should report where it searched. Then check its findings before proposing changes.”</p>
+        <h2>2. Write the handoff and file boundary</h2>
+        <p>Once the task is narrow enough to judge, give the worker the information needed to do it. Context is the information available to an agent while it works, including instructions, conversation, and file contents. A separate session needs a deliberate handoff; do not assume it has absorbed everything discussed with the main agent. Include the intended behavior, relevant file paths, constraints, and completion criteria. Let it inspect related code without granting permission to change all of it.</p>
+        <p>A concrete assignment might read: “Determine whether the username validator handles empty input, whitespace-only input, and a valid username according to the documented rules. Read the validator and existing tests. You may edit only tests/test_username.py to add missing coverage. Do not change production code, dependencies, or other tests. Run the relevant tests. Report the cases added, files changed, command run, result, and unresolved issues. If the expected behavior is unclear or another file needs changing, return that finding to the main agent.” The filename is illustrative; use the actual path in your project. Keep that file assigned to the worker until review, rather than having both agents edit it.</p>
       </section>
       <section class="article-section">
-        <h2>3. Keep the assignment independent and constrained</h2>
-        <p>That brief also makes the assignment independent: the worker can investigate without waiting for the main agent to choose a password-reset design. The main agent could examine another unrelated requirement while the worker searches, but it should wait for the report before making decisions that depend on email behavior. This is the simplest form of a structured workflow: assign a bounded branch of work, collect its result, then continue. One worker is enough to practice it; more workers introduce more reports to reconcile.</p>
-        <p>Keep access as narrow as the assignment. MCP, short for Model Context Protocol, is a way to connect an agent to additional tools and data sources. An available connection does not mean this worker needs to use it. Repository research should usually stay within repository access. Written instructions communicate your boundary, but tool permissions enforce it more reliably. Where your environment supports it, restrict the worker to read-only tools. If required information is unavailable, have it report the gap rather than broaden access or contact a live service. This trades some autonomy for a result you can review with confidence.</p>
+        <h2>3. Give it enough access, then keep the workflow simple</h2>
+        <p>That written boundary defines responsibility, but it is not a substitute for tool permissions. Tools are the mechanisms through which an agent acts on files and systems. Check what the worker can actually access before starting. Recoverable local edits and focused test runs are reasonable candidates for autonomous execution. Destructive deletion, sensitive-data transfers, and external communications need stronger restrictions or explicit approval. Automatic approval can make mistakes, so enforce consequential limits through available permission controls as well as instructions.</p>
+        <p>For this first attempt, use a simple sequence: the main agent assigns the task, the worker executes it, and the main agent reviews the returned result before proceeding. More elaborate workflows can run independent tasks in parallel and then combine their results, but that adds coordination work. One worker makes missing context, unclear ownership, and weak completion criteria easier to spot. While it runs, the main agent can inspect unrelated material or prepare its review, but should avoid changes that invalidate the worker’s assignment. If the worker discovers a larger problem, treat that as a finding to assess, not permission to expand its scope.</p>
       </section>
       <section class="article-section">
-        <h2>4. Check the evidence before accepting the answer</h2>
-        <p>When the report returns, treat it as a set of claims to verify. The main agent should open the cited files, confirm that the named entry point actually connects to the reported sending path, and inspect the cited tests. A function with a promising name might be unused; a configuration example might be stale. Finding a test also does not establish that it passes. The report should distinguish what the worker observed, what it inferred, and what remains unverified.</p>
-        <p>If a claim lacks support, send back a focused follow-up, such as “Show which caller reaches this function.” If the evidence checks out, the main agent can use it to propose the implementation and surface unresolved decisions for you. Completion means the research question has a supported answer, or a clearly documented gap, not merely that the worker produced a summary. That is the central habit to build: delegate a bounded investigation, then make verified evidence the condition for moving forward.</p>
+        <h2>4. Review the evidence before accepting the work</h2>
+        <p>When the worker returns, its report should make review possible without reconstructing its entire session. Require a concise account of what changed, the exact checks performed, their results, and anything unfinished. “Tests pass” is weaker than a named command with its outcome. A failed check is useful evidence too. The worker should distinguish an implementation failure from a check it could not run, rather than presenting both as completed work.</p>
+        <p>The main agent should compare the actual changes with the original assignment: were the requested cases covered, was file ownership respected, and do the checks support the claimed result? A passing test does not prove that the test checks the intended behavior. For consequential changes, add a fresh reviewer session or human review proportionate to the stakes. If evidence is missing, request the specific check or correction. Accept the task only when the result meets the agreed criteria. Successful delegation ends with reviewed work, not merely a confident message from another agent.</p>
       </section>
       <section class="article-section">
         <h2>Key takeaways</h2>
         <ul class="takeaways">
-          <li>Start with one research question that can be answered independently.</li>
-          <li>Give the sub-agent explicit context, access boundaries, and a required output.</li>
-          <li>Require file references and a clear account of uncertainty.</li>
-          <li>Use tool permissions to reinforce written restrictions.</li>
-          <li>Have the main agent verify findings before relying on them.</li>
+          <li>Delegate one narrow task with an observable definition of completion.</li>
+          <li>Supply relevant context and specify exactly which files the worker may edit.</li>
+          <li>Use tool permissions to enforce consequential restrictions.</li>
+          <li>Require changed files, check commands, results, and unresolved issues in the handoff report.</li>
+          <li>Have the main agent review the actual work against the original assignment.</li>
         </ul>
       </section>
       <aside class="article-credits">
         <p class="attribution-label">Drawn from creators we follow</p>
-        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a> · <a href="/sources.html#creator-ai-news-strategy-daily-nate-b-jones">AI News &amp; Strategy Daily | Nate B Jones</a></p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a> · <a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a></p>
         <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
       </aside>
         <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
