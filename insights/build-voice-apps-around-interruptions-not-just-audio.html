@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Voice Apps Around Interruptions, Not Just Audio | Calibrated AI</title>
+  <meta name="description" content="Before building a voice assistant, decide whether customers need to interrupt it. That choice determines much of your integration work.">
+  <link rel="canonical" href="https://caicllc.com/insights/build-voice-apps-around-interruptions-not-just-audio.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Build Voice Apps Around Interruptions, Not Just Audio | Calibrated AI">
+  <meta property="og:description" content="Before building a voice assistant, decide whether customers need to interrupt it. That choice determines much of your integration work.">
+  <meta property="og:url" content="https://caicllc.com/insights/build-voice-apps-around-interruptions-not-just-audio.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">AI Insights · AI Build Notes</span>
+      <h1>Build Voice Apps Around Interruptions, Not Just Audio</h1>
+      <p>Before building a voice assistant, decide whether customers need to interrupt it. That choice determines much of your integration work.</p>
+      <p class="post-date">December 9, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <ol class="insight-list">
+          <li>
+            <h3>Choose the conversation pattern first</h3>
+            <p>A spoken intake form can work as record, submit, and listen. A back-and-forth assistant needs to detect speech and handle interruptions during playback. Write down which behavior your workflow requires before choosing an API or plugin.</p>
+          </li>
+          <li>
+            <h3>Keep listening and playback together</h3>
+            <p>For live conversation, give one frontend component control over microphone capture, audio playback, and interruption handling. Splitting these across plugins creates coordination work whenever someone speaks over the assistant. Test that interruption stops the current response instead of leaving queued audio playing.</p>
+          </li>
+          <li>
+            <h3>Prototype the simpler audio path</h3>
+            <p>If users can wait for a complete reply, evaluate an API that accepts recorded audio and returns audio. This can reduce the integration work of connecting separate transcription, language-model, and speech-generation services. Measure the delay with a realistic customer request before committing to streaming.</p>
+          </li>
+          <li>
+            <h3>Prove platform support before building</h3>
+            <p>The video&#39;s Bubble workaround reflects limitations at recording time, so verify current streaming and audio support before copying its server architecture. Build a small test that captures speech, receives a response, and plays it back. If interruptions are required, include them in that test before adding business logic.</p>
+          </li>
+        </ol>
+
+        <h2>Why it matters</h2>
+        <p>Voice projects accumulate complexity where listening, responding, and playback overlap. Choosing the simplest conversation pattern that serves the customer keeps a small team from spending its budget on unnecessary coordination code.</p>
+
+        <aside class="attribution-card">
+          <p class="attribution-label">Distilled from</p>
+          <p class="attribution-title"><a href="https://www.youtube.com/watch?v=_ShSPyCadTI" target="_blank" rel="noopener">OpenAI Realtime API using bubble.io</a></p>
+          <p class="attribution-meta">by <a href="https://www.youtube.com/channel/UCGAFcaQcj3n6qNQgYuTL-Xw" target="_blank" rel="noopener">Zubair Lutfullah Kakakhel</a>. Watch the original for the full context. These are our notes, not a transcript.</p>
+        </aside>
+
+        <p class="back-link"><a href="/insights/" class="text-link">More AI insights</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
