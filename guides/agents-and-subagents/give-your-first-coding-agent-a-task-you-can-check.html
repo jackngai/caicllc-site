@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give Your First Coding Agent a Task You Can Check | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Your first coding-agent task should be a small, reversible change with a success test you can inspect, so you learn what the agent does before giving it more responsibility.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/give-your-first-coding-agent-a-task-you-can-check.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Give Your First Coding Agent a Task You Can Check | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Your first coding-agent task should be a small, reversible change with a success test you can inspect, so you learn what the agent does before giving it more responsibility.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/give-your-first-coding-agent-a-task-you-can-check.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Give Your First Coding Agent a Task You Can Check</h1>
+      <p>Your first coding-agent task should be a small, reversible change with a success test you can inspect, so you learn what the agent does before giving it more responsibility.</p>
+      <p class="post-date">Updated December 13, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Start with a change you can judge</h2>
+        <p>The best first task for a coding agent is one whose result you can check yourself. Instead of asking it to “improve this app,” choose a specific behavior: “The feedback form accepts messages containing only spaces. Make it reject those messages while preserving valid submissions.” That gives the agent a bounded problem and gives you a way to distinguish a working change from a convincing explanation.</p>
+        <p>A chat assistant usually describes what you could do. A coding agent can use tools, capabilities that let it read files, edit code, and run commands. It can inspect the form, find its validation logic, make a change, and run a check without you copying code between windows. That extra reach makes a precise assignment more valuable. Start in a project you can run, save a recoverable baseline using version control, and choose a change small enough that you can understand the resulting edits.</p>
+      </section>
+      <section class="article-section">
+        <h2>Turn the change into a brief</h2>
+        <p>Once you have a checkable change, write the success conditions before asking for implementation. For the feedback form, a useful brief is: “Find the existing feedback-form validation. Reject empty and whitespace-only messages using the form’s existing error style. A normal message must still submit. Keep the change focused; avoid unrelated cleanup and new dependencies. Run the relevant existing checks and report their results. If you cannot test submission, say what remains unverified.” Include where to find the form and any setup steps you already know.</p>
+        <p>Those details become part of the agent’s context: the instructions, files, and other information available to it while it works. Ask it to read the relevant code and project instructions before editing. Some projects store standing guidance in files such as CLAUDE.md, or reusable task instructions in skill files. Check for stale setup commands or rules that conflict with your brief. You do not need to describe the entire codebase. Give the agent a starting point, the behavior to preserve, and an observable definition of success.</p>
+      </section>
+      <section class="article-section">
+        <h2>Allow useful work within a clear boundary</h2>
+        <p>With success defined, decide which actions the agent may take to reach it. Reading project files, making local edits, and running known project checks are reasonable starting permissions in a recoverable workspace. Publishing a change, deleting data, sending messages, or transferring sensitive files has different consequences. For this first task, explicitly keep those actions outside the assignment. Use the agent’s tool-permission settings where available; a written instruction and an automatic approval decision are not equivalent to an enforced restriction.</p>
+        <p>Keep the working arrangement equally small. A sub-agent is a separate agent session given a narrower assignment, such as locating relevant tests or reviewing a proposed edit. Delegation helps when work separates cleanly, but a small validation fix rarely needs several implementers. If you try a sub-agent, give it one bounded review question and the original brief. MCP, the Model Context Protocol, is a standard way to connect an agent to additional tools and information sources. You do not need extra connections for this exercise if the agent already has access to the project files and terminal.</p>
+      </section>
+      <section class="article-section">
+        <h2>Check the evidence against the brief</h2>
+        <p>The boundary lets the agent work; the brief tells you how to evaluate what comes back. Ask for the changed files, the checks it actually ran, and their results. Inspect the diff, the comparison showing what changed, for unrelated edits. Then exercise the promised behavior: submit an empty message, a spaces-only message, and a normal message. A successful command is useful evidence only if it checks something relevant. Passing existing tests does not establish that a new edge case works unless those tests cover it.</p>
+        <p>For a second opinion, start a fresh reviewer session with the original brief and access to the changes. Ask it to look for missed requirements and regressions, rather than simply endorse the implementation summary. Fresh review reduces dependence on the first agent’s explanation, but it does not replace your judgment. If a check could not run, treat that part as unverified. Your first task is complete when the evidence supports the behavior you requested. That is the habit to carry into larger assignments: expand the agent’s responsibility only as you can still check its work.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Choose one small behavior change whose result you can inspect yourself.</li>
+          <li>Define success, preserved behavior, and scope before implementation.</li>
+          <li>Pair written boundaries with tool permissions for consequential actions.</li>
+          <li>Require actual check results and explicit disclosure of anything unverified.</li>
+          <li>Give a fresh reviewer the original brief and the changes.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a> · <a href="/sources.html#creator-rannes-man">文恩澄 Rannes Man</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
