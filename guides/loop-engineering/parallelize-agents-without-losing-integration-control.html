@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallelize Agents Without Losing Integration Control | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Parallel agents accelerate delivery only when the harness owns the dependency graph, workers stay inside explicit contracts, and completion means passing verification on the integrated result.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/parallelize-agents-without-losing-integration-control.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Parallelize Agents Without Losing Integration Control | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Parallel agents accelerate delivery only when the harness owns the dependency graph, workers stay inside explicit contracts, and completion means passing verification on the integrated result.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/parallelize-agents-without-losing-integration-control.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Parallelize Agents Without Losing Integration Control</h1>
+      <p>Parallel agents accelerate delivery only when the harness owns the dependency graph, workers stay inside explicit contracts, and completion means passing verification on the integrated result.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Partition by ownership, then expose concurrency</h2>
+        <p>The unit of parallelism should be an independently verifiable change, not an agent with a broad specialty. Splitting a feature among “backend,” “frontend,” and “tests” creates concurrent activity, but those workers may still depend on decisions nobody owns. Start with the intended outcome and its acceptance checks, then construct a dependency graph. Each work node needs declared inputs, owned outputs, prerequisites, and a completion predicate. Fan out only nodes whose prerequisites are satisfied. The harness controls scheduling; each agent’s reasoning loop controls how it completes its assigned node.</p>
+        <p>Partition around stable interfaces rather than similarly sized workloads. For an export feature, first settle the request schema, authorization behavior, error representation, and artifact lifecycle. Then implementation and client integration can proceed independently against that contract. Give shared schema changes one owner. If two workers need to modify the same abstraction, either make that change a prerequisite node or combine the work. Parallelizing an unresolved design decision turns coordination latency into integration rework.</p>
+        <p>Treat the contract as a versioned input. A work packet should identify the base commit, contract revision, allowed paths, prohibited changes, required checks, and expected handoff artifacts. If implementation reveals that the contract cannot satisfy the outcome, the worker reports a blocking finding instead of quietly rewriting it. The supervisor revises the contract and invalidates affected downstream work. This costs a scheduling interruption, but prevents several agents from independently making incompatible decisions.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make isolation enforce the work packet</h2>
+        <p>Once ownership is explicit, isolated worktrees make it operational. Create a branch and worktree for each runnable node from the declared base commit, such as `git worktree add -b task/export-api ../wt-export-api &lt;base&gt;`. Keep the supervisor’s integration tree separate. Workers return commit identifiers and evidence; they do not merge into the integration branch themselves. Worktrees isolate tracked edits, so separately allocate ports, temporary directories, test databases, and mutable caches where concurrent execution would otherwise collide.</p>
+        <p>Use a compact recipe card as the worker’s durable execution contract. Include the outcome, interface revision, permitted tools, verification commands, resource limits, approval boundaries, and escalation conditions. “Implement export polling” is insufficient. “Consume contract v3, modify these paths, demonstrate terminal-state handling, and return a commit plus check results” gives the supervisor something it can validate. Check the returned diff against ownership rules before accepting the handoff. Instructions establish intent; harness checks detect violations.</p>
+        <p>Keep shared memory structured around orchestration facts: node status, dependency revisions, assigned worker, attempt count, artifact references, blockers, and remaining budget. Let workers retain local exploratory notes, but require checkpoint records that distinguish observations from assumptions. A worker waiting on an approval or external service should become blocked without freezing unrelated ready nodes. On restart, reconstruct execution from this ledger and repository state rather than asking an agent to infer progress from a compressed conversation.</p>
+      </section>
+      <section class="article-section">
+        <h2>Bound fan-out with verification capacity and budgets</h2>
+        <p>With isolated workers and recoverable state, concurrency becomes a scheduling decision rather than an invitation to spawn indefinitely. Set a maximum number of active workers, but also account for shared constraints: model throughput, test capacity, external-service quotas, and the supervisor’s ability to review handoffs. A queue of completed branches awaiting integration is evidence that fan-out exceeds join capacity. Reduce admission before adding more workers. Optimize for accepted integrated changes per unit of time and cost, not simultaneous agent count.</p>
+        <p>Give every node a budget for tokens or spend, elapsed time, tool calls, and repair attempts. Reserve a separate integration budget before dispatching work. Otherwise, workers can exhaust the run’s resources while producing individually plausible branches that nobody can reconcile. Route failures deliberately: a transient tool failure gets a bounded retry; an interface mismatch returns to contract ownership; a failed local check stays with its worker; an ambiguous requirement goes to the supervisor or an approval checkpoint.</p>
+        <p>Model routing should follow the decision being made. Use stronger reasoning for decomposition, contract changes, and diagnosing failures that cross ownership boundaries. Try cheaper models for bounded implementations and repetitive checks where acceptance is mechanically observable. Escalate when evidence shows the cheaper route is failing, rather than allowing repeated low-cost attempts to accumulate. After a successful run, preserve the recipe and verification procedure as a reusable skill, including the failure routes that made the outcome repeatable.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make the join gate own completion</h2>
+        <p>Those controls preserve resources for the decisive step: joining work into a result that satisfies the original outcome. A worker’s passing checks are admission evidence, not project completion. The supervisor verifies the handoff’s base and contract revisions, reviews its scope, and integrates accepted commits in dependency order. A clean Git merge proves only that text changes can coexist. It says nothing about whether a client handles the server’s errors or whether authorization survives the combined implementation.</p>
+        <p>Run the join gate against the actual integration commit. Require applicable build and static checks, interface checks, and end-to-end acceptance scenarios spanning worker boundaries. Record the commit alongside commands, results, and relevant artifacts so that evidence cannot accidentally certify an earlier state. If the gate fails, preserve the failing scenario and route a narrowly scoped repair with the integrated revision as its input. Re-run affected checks and the final acceptance gate after the repair.</p>
+        <p>An overnight loop needs explicit terminal states: accepted, blocked, or budget exhausted. It must not reinterpret “all workers finished” as success, weaken acceptance checks to escape a loop, or keep spawning repairs without limits. The final report should identify the integrated commit, verified outcomes, and unresolved blockers. Parallelism delivers autonomy when the harness can establish that independently produced work composes into the intended result.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Fan out only work whose dependencies and interface contracts are settled.</li>
+          <li>Assign each worker an isolated worktree, explicit ownership, and a verifiable handoff.</li>
+          <li>Persist orchestration state with revisions and evidence references so interrupted runs can resume accurately.</li>
+          <li>Bound concurrency by integration capacity, and reserve resources for repairs and final verification.</li>
+          <li>Declare success only when the integrated commit passes the original acceptance gate.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a> · <a href="/sources.html#creator-ai-news-strategy-daily-nate-b-jones">AI News &amp; Strategy Daily | Nate B Jones</a> · <a href="/sources.html#creator-matthew-berman">Matthew Berman</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

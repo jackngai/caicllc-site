@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give Browser and Desktop Actions Verifiable Postconditions | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Reliable overnight automation comes from treating every browser or desktop action as a state transition whose completion must be demonstrated by observable evidence.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/give-browser-and-desktop-actions-verifiable-postconditions.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Give Browser and Desktop Actions Verifiable Postconditions | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Reliable overnight automation comes from treating every browser or desktop action as a state transition whose completion must be demonstrated by observable evidence.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/give-browser-and-desktop-actions-verifiable-postconditions.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Give Browser and Desktop Actions Verifiable Postconditions</h1>
+      <p>Reliable overnight automation comes from treating every browser or desktop action as a state transition whose completion must be demonstrated by observable evidence.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Make completion a contract</h2>
+        <p>An autonomous run should advance only when it can demonstrate the intended state change. A successful tool call proves that an interface accepted an instruction; it does not prove that the correct project was edited, an export finished, or the resulting audio contains the full script. Across browser, desktop, and creative workflows, the useful unit of orchestration is therefore an action paired with preconditions, postconditions, and evidence. Long loops become dependable when these contracts determine progress instead of the agent’s narrative about what it accomplished.</p>
+        <p>Represent each consequential step with fields such as target_identity, preconditions, action, postconditions, evidence, deadline, and recovery. Before exporting a video, establish the active project, selected sequence, output destination, and expected duration. Afterward, require a completed artifact and inspect its playback. Keep immediate action acceptance separate from eventual completion: an export dialog closing is an intermediate observation. If a precondition fails, refresh state before acting. If a postcondition fails, preserve the evidence and enter recovery rather than allowing downstream work to consume an unverified result.</p>
+      </section>
+      <section class="article-section">
+        <h2>Choose interfaces that expose the contract</h2>
+        <p>Once completion is explicit, interface choice becomes an observability decision. Prefer an API, CLI, or specialized MCP integration when it exposes stable object identities, operation status, and inspectable results. Use browser or desktop interaction where the structured interface stops. A video workflow can use specialized services for generation and a desktop application for final assembly, but each handoff needs the same contract. An API response and a clicked export button are different mechanisms for requesting work, not different standards of correctness.</p>
+        <p>For a website without a public API, a recorded browser journey can become a reusable command that cheaper models execute. Treat the recording as discovery material, not a finished automation. Parameterize inputs, assert the destination account or workspace, and verify the resulting object after execution. A script that faithfully repeats clicks can still operate on the wrong selection after the interface changes. Keep visual fallback available for ambiguous states, while making ordinary runs return compact structured observations. Test the wrapper through the actual user journey, including whether the visible result agrees with the tool’s documented behavior.</p>
+      </section>
+      <section class="article-section">
+        <h2>Verify both internal state and rendered output</h2>
+        <p>Structured observations narrow uncertainty, but they cannot establish every property the user cares about. Pair them with checks of rendered output. For generated speech, compare the rendered audio against the intended script to catch omissions or clipping. For a scroll-driven website, inspect the browser at representative scroll positions to establish that the chosen video frames, text placement, and transitions actually work together. A valid asset path or successful build leaves these properties untested.</p>
+        <p>Define the visual acceptance criteria before opening the correction loop. For example: the opening frame appears at the top, the final frame is reachable at the bottom, and text remains readable at specified viewport sizes. Have each iteration identify a failed criterion, make a targeted CSS or JavaScript change, and capture fresh evidence. Otherwise, inspection can become endless aesthetic revision. Bound the loop by attempts and elapsed time, retaining the last verified version when further edits stop improving the specified result.</p>
+        <p>Editable deliverables require another layer of evidence. A rendered Blender scene may look correct while the source project lacks the object structure needed for refinement. Verify the source artifact as well as its presentation: reopen it, inspect the relevant objects, and render from the saved state. Tie evidence to the artifact version being accepted. A screenshot from before the last edit cannot certify the current deliverable.</p>
+      </section>
+      <section class="article-section">
+        <h2>Use evidence to control recovery, memory, and parallelism</h2>
+        <p>Versioned evidence gives the harness a useful recovery boundary. Persist the current target, last verified checkpoint, outstanding criterion, artifact locations, and next permitted action. This is more actionable overnight memory than a growing transcript of clicks. On resumption, recheck volatile preconditions such as the active window or selected project. Before retrying a timed-out mutation, inspect whether it already completed; blindly repeating a submission or export can create duplicates and obscure which artifact downstream steps should use.</p>
+        <p>Parallelize work whose contracts do not compete for mutable state. Asset generation and independent artifact checks can run concurrently; two agents manipulating the same desktop selection cannot safely assume their preconditions remain true. Give one executor ownership of each shared interactive surface and exchange artifacts through explicit handoffs. A dependent task starts only after its input passes verification. This preserves useful concurrency without turning a shared screen into an implicit coordination mechanism.</p>
+        <p>Use a separate observer when the executor repeatedly fails to satisfy a criterion. Screen-level auditing can reveal repeated navigation, stale context, or a loop that the acting agent keeps rationalizing. Give the observer the contract and recent evidence, then ask it to identify the failed transition. Trigger this escalation after repeated failure or stalled progress, rather than paying for continuous duplicate observation.</p>
+      </section>
+      <section class="article-section">
+        <h2>Spend model capacity on unresolved uncertainty</h2>
+        <p>With recovery anchored to evidence, route models by the uncertainty remaining in each step. Use a capable model to discover unfamiliar workflows and construct reusable wrappers; use cheaper execution paths for stable commands and deterministic checks. Invoke vision where correctness depends on rendered appearance. Escalate ambiguous failures with the smallest sufficient context: expected state, actual observation, relevant artifact, and recent attempts. Replaying the entire interaction history increases cost without necessarily clarifying the failure.</p>
+        <p>Budget verification alongside execution, including screenshots, rendering, retries, and observer calls. Measure cost per accepted artifact, since inexpensive actions become expensive when their failures escape into later stages. An overnight run should finish with either a deliverable backed by current evidence or a precise unresolved contract at a recoverable checkpoint. That is what makes minimal human steering credible: the harness advances because the intended result has been observed.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Gate downstream work on observable postconditions, not successful tool returns.</li>
+          <li>Prefer structured interfaces, then verify properties that only rendered output can reveal.</li>
+          <li>Bind acceptance evidence to the exact saved artifact being delivered.</li>
+          <li>Persist verified checkpoints and inspect actual state before retrying mutations.</li>
+          <li>Parallelize independent artifacts while assigning one executor to each shared interactive surface.</li>
+          <li>Route expensive models toward unresolved uncertainty and measure cost per accepted artifact.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-nate-herk-ai-automation">Nate Herk | AI Automation</a> · <a href="/sources.html#creator-ai-for-humans">AI For Humans</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

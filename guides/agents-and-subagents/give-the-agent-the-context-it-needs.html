@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give the Agent the Context It Needs | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Give your coding agent a compact, reliable map of the project so it can find the right files, follow local conventions, and verify its work.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/give-the-agent-the-context-it-needs.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Give the Agent the Context It Needs | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Give your coding agent a compact, reliable map of the project so it can find the right files, follow local conventions, and verify its work.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/give-the-agent-the-context-it-needs.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Give the Agent the Context It Needs</h1>
+      <p>Give your coding agent a compact, reliable map of the project so it can find the right files, follow local conventions, and verify its work.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>1. Treat context as the agent’s working information</h2>
+        <p>A coding agent needs enough information to make the next correct decision. Your job is to give it a small, accurate starting point and a clear route to further details. Context is the information available to the agent for its current task: your request, project instructions, files it has read, command results, and the conversation so far. A file sitting somewhere in your project is not necessarily information the agent has inspected.</p>
+        <p>Unlike a chat assistant that mainly responds to what you paste, a coding agent uses tools: capabilities for reading files, editing them, and running commands. Those tools let it investigate, but they do not tell it which folder contains the application, which conventions matter, or what counts as finished. Without that guidance, it may make a plausible change in the wrong place or stop before checking the result.</p>
+        <p>Start with one bounded request, such as fixing an empty search-results message. State the expected behavior and point to the relevant part of the project. Then put the reusable facts in a short project instruction file. Keep the specific bug in your task request so tomorrow’s work does not inherit yesterday’s assignment.</p>
+      </section>
+      <section class="article-section">
+        <h2>2. Write a project map the agent can act on</h2>
+        <p>That reusable starting point should answer three questions: Where should the agent look? What local rules should it follow? How should it check its work? Use the project instruction file your agent supports, such as CLAUDE.md for Claude Code. Before adding instructions, read what is already there. Conflicting guidance creates uncertainty, especially when an old command or abandoned folder still looks authoritative.</p>
+        <p>A small web project might begin with the following. The paths and commands are examples: replace them with ones you have confirmed in your project.</p>
+        <p>```text
+Project: Customer support dashboard.
+Paths: app/ contains screens; tests/ contains automated checks.
+Conventions: Reuse components in app/components/.
+Follow naming and formatting in nearby files.
+Checks: npm run lint; npm test.
+Completion: Report changed files and actual check results.
+Boundaries: Ask before deploying or deleting customer data.
+```</p>
+        <p>The file does not need to explain every component. Its value comes from facts the agent would otherwise have to discover or guess. If a command needs setup, include that requirement or point to the setup document. If different areas have different rules, link to the relevant instructions near those areas. Keep the starting file short enough that its important directions remain easy to find.</p>
+      </section>
+      <section class="article-section">
+        <h2>3. Load further detail when the task needs it</h2>
+        <p>Once the project map exists, resist turning it into a handbook for every possible task. The context window is the limited amount of information an agent can work with at once. Repeated rules, outdated notes, and unrelated procedures compete with the files and evidence needed for the current job. Keep broadly useful directions in the starting file and point to specialized material for tasks that require it.</p>
+        <p>This also applies to skills, which are reusable instructions or procedures for particular jobs. Keep skills that capture valuable project knowledge, reliable execution steps, or unusual integrations. Review ones that merely restate general advice. MCP, short for Model Context Protocol, provides a standard way for agents to access tools and connected services. An available MCP connector may replace a custom integration procedure, but it does not replace your project’s conventions or approval boundaries.</p>
+        <p>If you use sub-agents, give each the relevant slice of that context. A sub-agent is a separate agent session assigned a smaller task, such as reviewing a change. Its brief should include the goal, relevant paths, constraints, and expected evidence. Do not assume it knows the coordinator’s full conversation. Clear handoffs matter more than adding more workers.</p>
+      </section>
+      <section class="article-section">
+        <h2>4. Make verification part of the context</h2>
+        <p>That same handoff discipline should define completion. Before execution, describe what success looks like: for the search example, an empty result should show the agreed message while populated results still render normally. Ask the agent to run the relevant checks and report their actual outcomes. A statement that the change “should work” is not a check result; if a check cannot run, the agent should say why.</p>
+        <p>Use the first task to test your instruction file too. Correct any stale paths or commands the agent encounters, and remove directions that no longer serve a purpose. For consequential changes, give a fresh reviewer session the original brief and implementation to inspect. Written boundaries communicate intent, while tool permissions enforce access restrictions. You have supplied useful context when the agent can find its way, make the bounded change, and produce evidence that it meets your request.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Keep reusable project facts in a short instruction file and task-specific details in the request.</li>
+          <li>Include verified paths, local conventions, check commands, and approval boundaries.</li>
+          <li>Load specialized instructions when needed instead of placing everything in every session.</li>
+          <li>Give each sub-agent an explicit brief with relevant context and expected evidence.</li>
+          <li>Require actual check results, then update instructions when the work reveals stale guidance.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegate a Read-Only Review to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Give a separate, read-only agent the original brief and the actual change so it can check whether the work meets your requirements, with evidence you can inspect.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/delegate-a-read-only-review-to-a-sub-agent.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Delegate a Read-Only Review to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Give a separate, read-only agent the original brief and the actual change so it can check whether the work meets your requirements, with evidence you can inspect.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/delegate-a-read-only-review-to-a-sub-agent.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Delegate a Read-Only Review to a Sub-Agent</h1>
+      <p>Give a separate, read-only agent the original brief and the actual change so it can check whether the work meets your requirements, with evidence you can inspect.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>1. Separate implementation from review</h2>
+        <p>A useful sub-agent review answers one question: does this change satisfy the original brief? A coding agent is an AI session that can use tools, such as file readers, editors, and command runners, to act on a project. A sub-agent is a separate agent session assigned a bounded part of that work. For this task, its job is to inspect and report, with no permission to repair what it finds.</p>
+        <p>That separation matters because the implementing agent already has a story about why its solution works. A fresh reviewer can compare the result with the request without relying on that story. Its context, the information available to it while working, should center on the original requirements and the actual files. This does not make its judgment infallible. It gives you another check whose evidence you can examine, rather than another assurance that the task is complete.</p>
+      </section>
+      <section class="article-section">
+        <h2>2. Make the handoff specific enough to verify</h2>
+        <p>To make that independent check useful, prepare a small review packet before delegating. Include the original brief, acceptance criteria, the change to inspect, relevant project instructions, and any existing check results. Acceptance criteria are observable conditions for success. For example, a brief for a signup form might require rejecting an empty email address, preserving entered values after an error, and leaving the success flow unchanged. These give the reviewer something concrete to compare with the implementation.</p>
+        <p>Identify the files or diff, the comparison showing what changed, and allow the reviewer to read nearby code needed to understand them. Avoid both extremes: handing over an entire repository without direction, or supplying only the implementer&#39;s summary. The first invites an unfocused audit; the second can hide the very mismatch you want caught. If the brief is ambiguous, clarify it before review or ask the reviewer to flag the ambiguity. A reviewer should not quietly invent the requirement it then uses to judge the work.</p>
+      </section>
+      <section class="article-section">
+        <h2>3. Enforce the boundary, then delegate</h2>
+        <p>With the review packet ready, restrict what the reviewer can do. A written instruction to avoid edits explains your intent, but tool permissions enforce the boundary. Configure the available controls to allow inspection while blocking file changes and external actions. Do not assume that permission to run commands is read-only: a command described as a check can still change project state. When safe execution is uncertain, provide existing check output and have the reviewer report which checks it could not independently verify.</p>
+        <p>Use a handoff such as: “Review this change against the attached original brief and acceptance criteria. Inspect the supplied diff and relevant surrounding files. Do not edit files, install dependencies, commit, or take external actions. Report only actionable mismatches or defects supported by evidence. For each finding, give the file location, the unmet requirement, the likely consequence, and the supporting evidence. Finish with what you inspected, which checks you verified, and any remaining uncertainty.” Exact delegation controls vary by agent environment; the essential setup is a separate reviewer session with restricted tools and a clearly defined return format.</p>
+      </section>
+      <section class="article-section">
+        <h2>4. Resolve findings without turning review into implementation</h2>
+        <p>Once the report returns, judge its evidence before acting on its conclusions. A useful finding connects a location to a requirement and consequence: “The error path clears the form values, so users must re-enter them after a rejected submission.” A vague suggestion to improve validation is not enough. Ask for the supporting code or observed behavior. Likewise, “no findings” is meaningful only alongside the scope inspected and the checks actually performed. Reading a test file is not evidence that the test passed.</p>
+        <p>Keep fixes with the implementing session, then have the reviewer check the affected criteria again. This preserves the original boundary and makes completion easier to assess. Scale human involvement to the consequences: a trivial edit may need a lightweight check, while customer-facing behavior deserves human review and financial or legal effects require stronger scrutiny. The goal is not to add another agent for its own sake. It is to turn “the agent says it is done” into a bounded comparison between what you requested and what the change demonstrably delivers.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Give the reviewer the original brief, acceptance criteria, actual change, and relevant check results.</li>
+          <li>Use tool permissions to enforce read-only access; a prompt alone is not a hard restriction.</li>
+          <li>Require each finding to connect evidence, an unmet requirement, and a consequence.</li>
+          <li>Keep fixes with the implementing agent, then recheck the affected requirements.</li>
+          <li>Treat a clean review as scoped evidence, not a guarantee of correctness.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

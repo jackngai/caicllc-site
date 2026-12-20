@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Models by Cost per Verified Completion | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Route work by the total cost of reaching a verified result, including retries, judging, context reconstruction, and escalation, rather than by the price of an individual model call.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/route-models-by-cost-per-verified-completion.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Route Models by Cost per Verified Completion | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Route work by the total cost of reaching a verified result, including retries, judging, context reconstruction, and escalation, rather than by the price of an individual model call.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/route-models-by-cost-per-verified-completion.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Route Models by Cost per Verified Completion</h1>
+      <p>Route work by the total cost of reaching a verified result, including retries, judging, context reconstruction, and escalation, rather than by the price of an individual model call.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Define the completion before pricing the worker</h2>
+        <p>The cheapest model is the one whose execution policy produces an accepted result at the lowest total cost. For an autonomous overnight run, the unit of measurement must therefore be the verified completion, not the response. Define acceptance before execution: required behavior, executable checks, reference artifacts, and conditions that require human review. Use a goal-and-loop harness in which each iteration produces a candidate, gathers verification evidence, and receives a verdict against the same specification. An impartial model judge can evaluate reference fidelity or incomplete requirements, but it should not override failing executable checks or silently relax the target.</p>
+        <p>Instrument the entire task lineage. Record worker calls, routing calls, retrieved context, tool execution, verification, failed branches, retries, and escalation under one task ID. For a comparable task cohort, calculate cost per verified completion as total expenditure across all tasks divided by accepted completions, including spending on abandoned tasks in the numerator. Report acceptance rate and elapsed time alongside it so a policy cannot look efficient merely by abandoning difficult work. For example, a hypothetical $0.02 attempt with 20% acceptance already implies $0.10 per success under independent, identical retries, before verification overhead. Real retries are correlated, making repeated failure potentially more expensive than that simplified estimate suggests.</p>
+      </section>
+      <section class="article-section">
+        <h2>Route stages, then escalate from observed failures</h2>
+        <p>Once the denominator is stable, split the workflow into stages whose outcomes can be evaluated separately. Intent digestion, context retrieval and re-ranking, implementation, and final verification have different requirements. A cheap classifier may route a task successfully while being unsuitable for implementing it. Likewise, an expensive reasoning model may be justified for architecture or a difficult diagnosis without owning every subsequent edit. Historical workflow traces provide the useful training and evaluation material here: what information was needed, which intervention resolved the task, and what finally passed. Evaluate routes against completed workflows, not isolated prompt preferences.</p>
+        <p>Make the routing decision structured: task class, selected worker, context policy, retry allowance, and escalation condition. A specialized decision model is a candidate for this control plane because classification and routing fit its intended workload. Claims of extreme speed or eliminated hallucinations are not evidence that its routing choices improve your completion economics. Measure that locally. After a failure, route using the failed check, changes since the previous attempt, and remaining budget. Permit another cheap attempt when verification exposes a specific, repairable defect; escalate when the same defect recurs, the proposed fix repeats, or architectural assumptions fail. Estimate the cost of another attempt plus its likely downstream escalation against escalation now. Update those estimates by task class rather than assigning every task a universal retry count.</p>
+      </section>
+      <section class="article-section">
+        <h2>Treat context and serving locality as part of the route</h2>
+        <p>That escalation comparison is incomplete unless it includes context cost. Keep stable instructions, tool definitions, and durable project constraints in a consistent prefix, with changing task evidence afterward. Prefix caching can avoid repeated prefill work, but rewriting or reordering the shared prefix reduces opportunities for reuse. Separate durable memory from the execution transcript: retain the acceptance contract, accepted decisions, current artifact locations, and concise failure evidence. At handoff, reconstruct the context needed to continue rather than forwarding every speculative branch. Excessive compression has its own cost if the next worker must rediscover constraints or repeats a rejected approach.</p>
+        <p>Measure cached and uncached input separately, alongside output tokens, time to first token, and decode time. Prefill is compute-heavy; decode is constrained heavily by memory bandwidth. These distinctions explain why a cheaper model with repeated cold context can lose to a more capable worker that finishes with fewer calls. For self-hosted fleets, make endpoint selection aware of KV-cache locality and memory pressure rather than distributing requests round-robin. Continuous batching improves aggregate throughput, while cache affinity can reduce duplicated prefill; neither guarantees the shortest queue for an individual task. Record queue delay and cache reuse together. For hosted models, use the provider&#39;s actual cache accounting rather than assuming every repeated token receives a discount.</p>
+      </section>
+      <section class="article-section">
+        <h2>Budget the whole loop, including its branches</h2>
+        <p>With model and context routes accounted for, parallelism becomes another completion-cost decision. Fan out independent implementation tasks or bounded alternative hypotheses when their results can be verified separately. Do not let every worker recursively create more workers or request an expensive judge after every minor edit. Give each branch an explicit deliverable, spending ceiling, and stop condition, then verify the integrated result against the original contract. Include discarded branches and integration repairs in the parent task&#39;s cost. Restrict routine sub-agents to cheaper models while reserving high-reasoning calls for decisions whose consequences span multiple branches.</p>
+        <p>Enforce limits in the harness: cumulative spend, attempts per failure signature, output size, and total runtime. Reserve budget for final verification and a possible escalation instead of allowing cheap workers to exhaust it first. A budget stop must produce an explicit incomplete status and a compact continuation record, never a success claim. Compare routing policies on matched task cohorts using the same acceptance criteria, including difficult and abandoned cases. Promote a cheaper route only when its measured savings survive retries, context handling, integration, and judging without degrading required acceptance or latency. The objective is a verified result within a controlled envelope; token prices are merely inputs to that decision.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Calculate cost per verified completion using all task spending, including failed and abandoned runs.</li>
+          <li>Route workflow stages separately and base escalation on failure evidence and observed recovery rates.</li>
+          <li>Include context reconstruction, cache reuse, and serving delays in routing economics.</li>
+          <li>Charge parallel branches and integration repairs to the parent task.</li>
+          <li>Reserve budget for final verification and enforce stop conditions outside the worker model.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-matthew-berman">Matthew Berman</a> · <a href="/sources.html#creator-openai">OpenAI</a> · <a href="/sources.html#creator-kodekloud">KodeKloud</a> · <a href="/sources.html#creator-ai-for-humans">AI For Humans</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

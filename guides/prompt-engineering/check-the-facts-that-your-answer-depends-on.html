@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Check the Facts That Your Answer Depends On | Prompt Engineering | Calibrated AI</title>
-  <meta name="description" content="Get more reliable AI answers by identifying the few facts that could change your decision, then checking them against original sources or a calculator.">
+  <meta name="description" content="Before acting on an AI answer, identify the claims that could change your decision and check them against the sources responsible for the facts.">
   <link rel="canonical" href="https://caicllc.com/guides/prompt-engineering/check-the-facts-that-your-answer-depends-on.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Calibrated AI Consulting">
   <meta property="og:title" content="Check the Facts That Your Answer Depends On | Prompt Engineering | Calibrated AI">
-  <meta property="og:description" content="Get more reliable AI answers by identifying the few facts that could change your decision, then checking them against original sources or a calculator.">
+  <meta property="og:description" content="Before acting on an AI answer, identify the claims that could change your decision and check them against the sources responsible for the facts.">
   <meta property="og:url" content="https://caicllc.com/guides/prompt-engineering/check-the-facts-that-your-answer-depends-on.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
     <div class="container">
       <span class="eyebrow">Level 1 · <a href="/guides/prompt-engineering.html" class="text-link">Prompt Engineering</a></span>
       <h1>Check the Facts That Your Answer Depends On</h1>
-      <p>Get more reliable AI answers by identifying the few facts that could change your decision, then checking them against original sources or a calculator.</p>
-      <p class="post-date">Updated December 13, 2026</p>
+      <p>Before acting on an AI answer, identify the claims that could change your decision and check them against the sources responsible for the facts.</p>
+      <p class="post-date">Updated December 20, 2026</p>
     </div>
   </section>
 
@@ -59,38 +59,38 @@
     <div class="container">
       <article class="prose">
       <section class="article-section">
-        <h2>Find the facts that carry the answer</h2>
-        <p>You do not need to check every sentence ChatGPT or Claude writes. Start with the facts that would change what you do if they were wrong. A polished travel plan might depend on a ticket price, an available seat, and a booking deadline. If any one is wrong, the recommendation can fail even when the rest sounds sensible. These are the answer’s load-bearing facts: the claims holding up its usefulness.</p>
-        <p>Before relying on an answer, ask: “Which claims, dates, or calculations in this answer could change my decision if they are wrong? List them separately, and flag anything you have assumed.” Then apply your own judgment to the list. For a meeting email, check the date, time, and promised next steps. For a purchase, check the price and conditions. Spend your attention where an error would matter, rather than giving every sentence equal scrutiny.</p>
+        <h2>Find the facts holding up the recommendation</h2>
+        <p>You do not need to check every sentence in an AI answer equally. Start with the claims that, if wrong, would change what you do. These are the answer’s “load-bearing facts”: the deadline that determines whether you apply, the price that makes a purchase worthwhile, or the availability that makes a travel plan possible. A polished explanation can still rest on a mistaken claim. Your first job is to find that dependency.</p>
+        <p>After receiving a recommendation, ask: “Which factual claims would change this recommendation if they were wrong? List them separately from your suggestions, and flag anything you have not verified.” Then review the list yourself. For a flight deal, the crucial claims might be the points required, the total cost of buying them, and whether enough seats exist for your group. The AI can help organize the checking, but its list is not proof.</p>
       </section>
       <section class="article-section">
-        <h2>Take those facts back to their source</h2>
-        <p>Once you have that short list, look for evidence outside the answer. An original source is the organization or document responsible for the information: the airline’s booking page, the organizer’s event notice, or the email that set the deadline. Ask: “For each important claim, give me the source I should check. If you have not checked it, say so.” Treat this as a route to verification, not proof that verification has happened.</p>
-        <p>Open the source yourself and find the specific detail. Check that it applies to your dates and circumstances. A travel search result may suggest an attractive flight, but the airline still needs to show enough available seats before you buy points to book it. An old announcement may be accurate about last year and useless for this year. If you cannot locate support for a claim, leave it marked as unconfirmed and avoid making a commitment that depends on it.</p>
+        <h2>Go to the source that controls the fact</h2>
+        <p>Once you know which claims matter, match each one to an original source: the organization or document responsible for that information. Check an application deadline in the issuing organization’s instructions. Check an airline’s available seats through its booking system. A summary or search tool can help you find an opportunity, but you should confirm the decisive details where you will actually apply, buy, or book.</p>
+        <p>Ask the AI: “For each claim, identify the original source I should check. If you cannot access it, say so.” Open the source yourself and locate the supporting passage or result. Confirm that it applies to your dates, circumstances, and intended purchase. A link alone does not establish that a claim is true. If you cannot find support, treat the claim as unresolved and pause any decision that depends on it.</p>
       </section>
       <section class="article-section">
-        <h2>Check the calculation and what went into it</h2>
-        <p>Source checks establish the inputs; a calculator checks what happens next. Suppose an AI answer says buying airline points would cost $900 for a flight whose cash price is $2,400. That suggests a saving of $1,500, or 62.5%. Enter the numbers yourself: subtract $900 from $2,400, then divide the difference by $2,400 and multiply by 100. Ask the AI to provide the inputs and calculation so you have something concrete to inspect.</p>
-        <p>Correct arithmetic still cannot rescue a mismatched comparison. Are both prices for the same flight and cabin? Are you comparing one traveler with one traveler? Does the quoted cost include the charges you would actually pay? If an additional $150 applies, the saving drops to 56.25%. The same habit works for shopping budgets and event plans: confirm what each number represents before checking the total. A precise percentage can hide an incomplete starting figure.</p>
+        <h2>Bring verified information back into the chat</h2>
+        <p>With the relevant sources in hand, give the AI a firmer basis for its answer. Paste the applicable passages or upload the documents, then ask: “Revise your recommendation using this material. Point to the passage supporting each decisive claim, and mark anything the material does not establish.” This narrows the task from producing a plausible answer to working with evidence you can inspect. Check that each cited passage actually supports the claim beside it.</p>
+        <p>Separate factual checking from arithmetic checking. In the flight example, ask the AI to show the purchased-points cost, additional charges, and cash price used in its comparison. Check those inputs against the booking and purchase pages, then repeat the calculation with a calculator. Correct arithmetic cannot rescue an unavailable seat or an outdated price. Likewise, accurate prices do not guarantee that the comparison uses the same flight and number of travelers.</p>
       </section>
       <section class="article-section">
-        <h2>Make verification the condition for using the answer</h2>
-        <p>With the key facts checked, decide whether the answer is ready to use. Set a simple finish line: “This email is ready when the meeting details match the invitation,” or “This travel option is ready to consider when availability and total cost are confirmed.” For a substantial answer, a fresh chat can review it against your original request. Ask it to identify unsupported claims and missing checks. A different answer reveals uncertainty; agreement alone does not prove either answer correct.</p>
-        <p>Match the effort to the consequence. A casual draft needs a quick check. Spending money or making a commitment deserves closer review, and consequential financial or legal judgments should remain human-led. If a critical fact stays uncertain, pause that decision or revise the answer so it no longer depends on the claim. The useful habit is simple: let AI help build the answer, then verify the facts that make it safe to rely on.</p>
+        <h2>Decide what the evidence lets you do</h2>
+        <p>After those checks, ask whether the recommendation still holds. If a decisive fact changed, have the AI revise the answer before you act. If uncertainty remains, make it explicit: “What can I reasonably conclude from the confirmed facts, and what must I establish before proceeding?” For a purchase that depends on limited availability, check that availability again before committing money. An earlier result may no longer describe the choice in front of you.</p>
+        <p>Keep the checking proportional to the consequences. Brainstorming email subject lines needs little factual review; sending an email that promises a price or deadline needs more. Asking the same question in another chat may expose disagreement, but matching answers do not replace original evidence. Use AI to identify dependencies, organize sources, and revise the recommendation. Keep the final judgment with you: act when the facts your decision depends on have earned your confidence.</p>
       </section>
       <section class="article-section">
         <h2>Key takeaways</h2>
         <ul class="takeaways">
-          <li>Check the facts that could change your decision first.</li>
-          <li>Open original sources and confirm the details apply to your situation.</li>
-          <li>Verify both the arithmetic and the meaning of its inputs.</li>
-          <li>Use a fresh chat to find weak spots, not to certify accuracy.</li>
-          <li>Pause consequential decisions when a critical fact remains unconfirmed.</li>
+          <li>Check the claims that would change your decision if they were wrong.</li>
+          <li>Confirm decisive details with the organization or document responsible for them.</li>
+          <li>Open cited sources and verify that they support the specific claim.</li>
+          <li>Check factual inputs and calculations separately.</li>
+          <li>Pause consequential decisions when a necessary fact remains unresolved.</li>
         </ul>
       </section>
       <aside class="article-credits">
         <p class="attribution-label">Drawn from creators we follow</p>
-        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-fit-nomads">Fit Nomads</a> · <a href="/sources.html#creator-ben-glyn-leverage-ai">Ben Glyn | Leverage AI</a></p>
+        <p><a href="/sources.html#creator-ben-glyn-leverage-ai">Ben Glyn | Leverage AI</a> · <a href="/sources.html#creator-sandeep-swadia">Sandeep Swadia</a> · <a href="/sources.html#creator-fit-nomads">Fit Nomads</a></p>
         <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
       </aside>
         <p class="back-link"><a href="/guides/prompt-engineering.html" class="text-link">Back to Prompt Engineering</a></p>

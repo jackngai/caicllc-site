@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect One External Service with MCP | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Connect one external service through MCP, prove what the agent can read with a bounded lookup, and expand access only when the task justifies it.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/connect-one-external-service-with-mcp.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Connect One External Service with MCP | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Connect one external service through MCP, prove what the agent can read with a bounded lookup, and expand access only when the task justifies it.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/connect-one-external-service-with-mcp.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Connect One External Service with MCP</h1>
+      <p>Connect one external service through MCP, prove what the agent can read with a bounded lookup, and expand access only when the task justifies it.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Start with one question, not broad access</h2>
+        <p>Your first MCP connection should answer one small question using data you can check yourself. Model Context Protocol, or MCP, provides a standard way for an AI agent to use tools supplied by a connector. An agent is an AI system that can take actions, such as reading files or running commands. A tool is a specific operation it can call. Connecting a service adds operations beyond the files and commands already available in your terminal or IDE.</p>
+        <p>Choose one service and a question with an obvious boundary: “Find the latest meeting note in this project and summarize its open decisions.” Meeting notes make a useful starting point because you can compare the answer with the original. A database schema lookup is another option if you already understand that database. Keep the first task read-only. The goal is to establish that the connection reaches the intended source, exposes appropriate data, and returns evidence you can verify.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make the access boundary concrete</h2>
+        <p>Once you have a question, configure the connection around the smallest amount of access needed to answer it. The setup depends on your coding agent and the connector, so there is no universal command to paste. Follow their setup instructions, identify which service account or user account the connection uses, and inspect the available operations. Look for the distinction between reading information and changing it, including creating records, updating data, or deleting content.</p>
+        <p>A request to “only read” describes the agent’s assignment; it does not establish what the connected account is permitted to do. Where the service supports restricted access, use an account or permission scope limited to the chosen project and read operations. If the connector cannot provide a sufficiently narrow boundary, use a test workspace containing non-sensitive sample material. Before continuing, you should be able to state which source is connected, what information the account can reach, and whether any exposed tools can make changes.</p>
+      </section>
+      <section class="article-section">
+        <h2>Run a lookup you can audit</h2>
+        <p>With that boundary established, give the agent a task that names the source, the allowed operation, and the evidence you expect. For example: “Use the connected notes service to find the latest meeting note in Project Alpha. Read that note, summarize unresolved decisions, and give its title and date. Do not edit anything. If you cannot identify the project or retrieve the note, report that limitation.” This keeps a missing result from quietly becoming a broader search or an unsupported answer.</p>
+        <p>Watch the tool activity your coding agent exposes, then open the source yourself. Confirm that the agent selected the right project and document, and that each reported decision is supported. Retrieved material becomes part of the agent’s context, meaning the information available to it while working. A successful lookup proves access to that material, not complete knowledge of the service. If the answer is incomplete, check the selected source, account permissions, and tool results before granting more access. Treat the activity display as useful evidence, not a substitute for checking the underlying record.</p>
+      </section>
+      <section class="article-section">
+        <h2>Expand the task only after the connection earns trust</h2>
+        <p>After a correct, bounded lookup, expand one dimension at a time. Reading several notes may be a sensible next step; changing records requires a different level of review. Sub-agents are additional agent workers assigned parts of a larger task. You do not need them for this first connection. Adding workers introduces more activity to understand, especially if they share tools or infrastructure, without making a single lookup easier to verify.</p>
+        <p>More ambitious uses follow the same progression. An agent connected to an existing backend and a replacement backend can compare schemas and help generate migration scripts. That does not establish that the scripts preserve data or handle authentication correctly. Such work needs engineering review and repeated rehearsals in staging, a separate environment used to test changes before production. Your first connection succeeds on a smaller standard: the agent retrieved the intended information, you checked the result, and you understand its access. MCP supplies the connection; a bounded task and independent verification make it useful.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Start with one service, one read-only question, and a source you can verify.</li>
+          <li>Check the connected account’s permissions and exposed tools before running the task.</li>
+          <li>Use a test workspace if you cannot restrict access sufficiently.</li>
+          <li>Verify the answer against the original record before expanding scope.</li>
+          <li>Treat generated migration scripts as work requiring review and staging rehearsals.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-zubair-lutfullah-kakakhel">Zubair Lutfullah Kakakhel</a> · <a href="/sources.html#creator-rannes-man">文恩澄 Rannes Man</a> · <a href="/sources.html#creator-alberta-tech">Alberta Tech</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

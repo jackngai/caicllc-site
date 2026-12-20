@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your First Agent Task: Make One Small File Change | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="One small, reversible file edit teaches the essential agent workflow: give a clear brief, allow bounded tool use, and judge completion by evidence.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/your-first-agent-task-make-one-small-file-change.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Your First Agent Task: Make One Small File Change | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="One small, reversible file edit teaches the essential agent workflow: give a clear brief, allow bounded tool use, and judge completion by evidence.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/your-first-agent-task-make-one-small-file-change.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Your First Agent Task: Make One Small File Change</h1>
+      <p>One small, reversible file edit teaches the essential agent workflow: give a clear brief, allow bounded tool use, and judge completion by evidence.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>1. Choose a change you can judge yourself</h2>
+        <p>Your first agent task should teach you how to supervise work you can inspect. Choose one small local edit, such as correcting an outdated setup sentence in a project&#39;s README.md. The central habit is simple: define what success looks like, let the agent work within clear boundaries, and check what actually changed. You should understand the requested correction well enough to recognize a wrong answer without another AI explaining it.</p>
+        <p>Open a practice project in your terminal or IDE, then give your coding agent a bounded brief: “Read README.md and any applicable project instructions. In the setup section, replace the folder name old-demo with starter-demo. Change only that occurrence, preserve the surrounding formatting, and show the final diff. Do not install packages, delete files, commit, or publish anything.” A diff displays the lines removed and added. This brief gives the agent a target, permission to perform a recoverable edit, and observable completion criteria.</p>
+      </section>
+      <section class="article-section">
+        <h2>2. Watch the agent gather context</h2>
+        <p>With the target defined, the agent needs to inspect the project before changing it. A tool is an operation the agent can request, such as reading a file, editing text, or running a terminal command. Tool results return information that helps it choose its next action. This is what makes the workflow different from asking a chat assistant to suggest replacement wording: the agent can act on the actual files.</p>
+        <p>The information available for those decisions is its context: your request, relevant instructions, file contents, and command results. Watch for evidence that it located the setup section and checked applicable guidance. Some projects store agent instructions in files such as CLAUDE.md or reusable skill files. Stale or conflicting guidance can steer an otherwise straightforward task off course. If the agent proposes unrelated cleanup because an instruction demands it, stop and resolve that conflict instead of letting a one-line correction expand.</p>
+      </section>
+      <section class="article-section">
+        <h2>3. Allow the edit without widening the job</h2>
+        <p>Once the agent has enough context, it can make the correction. Use reversibility to decide how much freedom to grant: a local text edit with a saved original is easy to recover from; deleting data or sending information elsewhere may not be. Configure available tool permissions to match that boundary. A written instruction communicates intent, but an enforced permission restriction provides a separate control. Automatic approval can misclassify an action, so it should not be your only protection for consequential operations.</p>
+        <p>Keep the workflow proportionate. A sub-agent is a separate agent session assigned a bounded part of the work, such as inspecting a change against its brief. Larger workflows can use a coordinator to delegate research, implementation, and review, but this edit needs no worker team. It also needs no external connection. MCP, short for Model Context Protocol, is a standard way to connect agents to tools and information sources. If your setup offers MCP connections, leave unrelated ones out of this exercise. More access creates more scope to supervise without helping this particular task.</p>
+      </section>
+      <section class="article-section">
+        <h2>4. Require evidence before calling it done</h2>
+        <p>After the edit, return to the completion criteria in your brief. Ask the agent to show the diff, confirm which files changed, and report the checks it actually performed. For this correction, useful evidence is that the specified occurrence changed, surrounding formatting stayed intact, and no other file was modified. A statement such as “everything looks good” is weaker than the visible result. Running an entire application test suite would add little evidence about this narrowly defined documentation edit.</p>
+        <p>Read the diff yourself and compare it with the original request. If the agent changed every occurrence instead of the one in the setup section, ask it to restore the extra edits and show the result again. For more substantial work, a fresh reviewer session can examine the implementation against the original brief without relying on the implementing agent&#39;s explanation. Scale review with the consequences of failure. Your first task is complete when the evidence supports the requested change, giving you a repeatable pattern for larger work: inspect, act within bounds, and verify.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Start with one reversible change you can evaluate yourself.</li>
+          <li>Define the exact target, permitted actions, and completion evidence before execution.</li>
+          <li>Use tool permissions to enforce important boundaries.</li>
+          <li>Add sub-agents or external connections only when the task benefits from them.</li>
+          <li>Judge completion by the diff and actual checks, not the agent&#39;s confidence.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a> · <a href="/sources.html#creator-rannes-man">文恩澄 Rannes Man</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

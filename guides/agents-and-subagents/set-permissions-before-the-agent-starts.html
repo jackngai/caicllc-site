@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Permissions Before the Agent Starts | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Give your coding agent room to make recoverable local changes, while enforcing approval boundaries around actions that can destroy data, expose information, or publish work.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/set-permissions-before-the-agent-starts.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Set Permissions Before the Agent Starts | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Give your coding agent room to make recoverable local changes, while enforcing approval boundaries around actions that can destroy data, expose information, or publish work.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/set-permissions-before-the-agent-starts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Set Permissions Before the Agent Starts</h1>
+      <p>Give your coding agent room to make recoverable local changes, while enforcing approval boundaries around actions that can destroy data, expose information, or publish work.</p>
+      <p class="post-date">Updated December 20, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>1. Decide what the agent can safely do alone</h2>
+        <p>Before your first coding-agent session, separate work you can undo from consequences you cannot reliably take back. A coding agent goes beyond answering questions: it uses tools, capabilities that let it read files, edit code, run terminal commands, or contact services. Your permission settings determine which capabilities it can actually exercise. The useful starting point is to allow recoverable work inside a limited environment and require your approval before consequential actions.</p>
+        <p>Apply that distinction to a concrete first task, such as fixing a form validation bug. Reading the project, editing a local copy, and running appropriate checks may be reasonable to allow. Deleting stored customer records, sending messages, uploading private files, or publishing the application should require a separate decision. Judge the effect, not the command’s familiar name: a script called “test” could still contact a live service. Write down both the allowed work and the stopping points before execution, along with completion criteria such as “invalid input shows an error, and existing validation checks pass.”</p>
+      </section>
+      <section class="article-section">
+        <h2>2. Make recovery possible by limiting the environment</h2>
+        <p>That distinction only works if local mistakes really are recoverable. Start the agent in a dedicated project copy with a known recovery point, and limit its file access to what the task needs. Keep unrelated documents, production data, and credentials outside its accessible environment. A sandbox is an isolated working environment that restricts what a program can reach; depending on the product, it may limit files, commands, network access, or some combination. Check those limits rather than assuming that “sandboxed” covers everything.</p>
+        <p>Isolation costs some convenience. The agent may need a dependency or a file you have withheld. Grant the smallest additional access that resolves the specific blockage instead of opening your whole machine. Where service access is necessary, prefer narrowly scoped, short-lived credentials over permanent administrative keys. A disposable workspace is not enough if it contains a credential that can modify production. Likewise, allowing unrestricted outbound network access can let data leave an otherwise isolated environment. Start with only the destinations the task requires, using approval checkpoints for additional external requests.</p>
+      </section>
+      <section class="article-section">
+        <h2>3. Enforce the boundary where actions happen</h2>
+        <p>With the environment limited, configure the agent’s tool permissions to match it. Instructions explain your intent; enforcement determines what happens when the agent misinterprets that intent. Project instruction files, such as CLAUDE.md, become part of the agent’s context, the information it uses while working. Review them for stale or contradictory directions, but do not treat “never deploy” in a text file as equivalent to denying deployment access. Scope checks must constrain executed commands and network connections, not merely the agent’s stated plan.</p>
+        <p>Check connected tools as carefully as terminal access. MCP, or Model Context Protocol, is a way agents connect to tools and data sources; an MCP connection may expose a consequential capability such as writing to a shared service. Enable only the capabilities needed for this task. If the agent delegates to sub-agents, separate agent sessions handling smaller assignments, verify the permissions available to those workers too. A coordinator’s instructions alone do not establish a shared security boundary. Automatic approval systems and monitoring agents can help flag suspicious actions, but their judgments can be wrong. Use them alongside enforced restrictions, not as substitutes.</p>
+      </section>
+      <section class="article-section">
+        <h2>4. Make approval a reviewable decision</h2>
+        <p>Once those restrictions are in place, let the agent work through recoverable steps without asking you about every edit. Reserve interruptions for meaningful boundary crossings. At each checkpoint, require a concrete description of the proposed action: which files or records it affects, which destination receives data, and whether recovery is possible. An approval request to “finish setup” is too vague if it includes uploading files or changing a live system. Ask for the specific action before deciding.</p>
+        <p>Before approving publication or another consequential step, compare the result with your original completion criteria and inspect actual check results. For substantial changes, use a fresh reviewer session to examine the work against the brief, with access limited to what review requires. Scale your own review to the consequences of failure: a small local edit needs less scrutiny than a customer-facing change. The aim is useful autonomy within a recoverable space. Set that space before the agent starts, then make crossing its boundary a deliberate human decision.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Allow independent work only where mistakes are recoverable.</li>
+          <li>Limit file access, credentials, and network destinations before starting.</li>
+          <li>Enforce restrictions through tool and environment permissions, not instructions alone.</li>
+          <li>Check connected tools and sub-agent permissions for the same boundaries.</li>
+          <li>Approve specific consequential actions after reviewing results against the original brief.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-ai-security">AI Security</a> · <a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-cleo-abram">Cleo Abram</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
