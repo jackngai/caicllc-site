@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build an Overnight Loop That Can Stop and Resume | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="An overnight agent becomes reliable when its harness owns durable state, verifies progress, and enforces authorization independently of the model.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/build-an-overnight-loop-that-can-stop-and-resume.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Build an Overnight Loop That Can Stop and Resume | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="An overnight agent becomes reliable when its harness owns durable state, verifies progress, and enforces authorization independently of the model.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/build-an-overnight-loop-that-can-stop-and-resume.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Build an Overnight Loop That Can Stop and Resume</h1>
+      <p>An overnight agent becomes reliable when its harness owns durable state, verifies progress, and enforces authorization independently of the model.</p>
+      <p class="post-date">Updated December 27, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Make the run durable before making it autonomous</h2>
+        <p>The central design decision is to make the model a replaceable worker inside a durable execution state machine. A conversation cannot reliably tell you whether an external action completed before a crash, whether approval still applies, or whether another attempt would duplicate work. The harness must answer those questions without asking the model to reconstruct history. Start with an automation spike that exercises actual integrations, permissions, verification, and one interrupted execution before investing in overnight runtime.</p>
+        <p>Represent the project as an explicit graph backed by persistent node records. A useful record contains node_id, status, dependencies, input references, output references, attempt count, action key, verification evidence, blocker, and execution budget. Use states such as READY, RUNNING, VERIFYING, SUCCEEDED, WAITING_APPROVAL, BLOCKED, and FAILED. Define allowed transitions in deterministic code. Give each node a recipe card specifying its outcome, acceptance checks, permitted tools, approval requirements, and recovery behavior. Store reusable procedures in versioned skills and record which revision each run uses, so a resume does not silently execute different instructions.</p>
+      </section>
+      <section class="article-section">
+        <h2>Checkpoint effects, not just conversation</h2>
+        <p>Once execution has explicit states, checkpoints must capture the boundary between intended work and observable effects. Before a consequential tool call, persist its normalized arguments, target, and stable action key. Afterward, persist the receipt and verification result. This creates a recoverable record, but it does not make the local checkpoint and remote operation atomic. A crash after the remote system accepts a request but before the receipt is saved leaves an uncertain outcome. Mark that uncertainty explicitly instead of treating it as a failed call.</p>
+        <p>On recovery, reconcile uncertain actions before replaying them. Use a provider-supported idempotency key where available; otherwise, query for the expected result using a stable identifier. A resumed node should discover an existing artifact and verify it rather than create another copy. If the integration cannot establish whether an irreversible action happened, block that node for review. Give active workers expiring execution leases so abandoned RUNNING nodes become recoverable, while preventing two workers from intentionally owning the same node. Lease expiry alone is never evidence that an external effect did not occur.</p>
+      </section>
+      <section class="article-section">
+        <h2>Require evidence before spending another iteration</h2>
+        <p>Recoverable execution still needs a definition of forward motion. Separate producing a candidate from accepting it: the worker submits an artifact, then a verification node evaluates the recipe card’s acceptance checks. For coding work, those checks can include relevant tests, interface behavior, and an inspection of the resulting diff. Persist commands, exit status, and artifact references as evidence. A successful tool invocation proves only that the tool ran; it does not prove the requested outcome exists. Route verification failures back with specific failed conditions rather than another open-ended instruction to improve the result.</p>
+        <p>Make retries consume explicit budgets for each node and the whole run: attempts, elapsed time, tokens, and external calls. Classify failures before retrying. A transient connection error may justify bounded backoff; missing access requires a blocker; repeated acceptance failures require a changed approach or escalation. Track a compact progress signature from artifact versions, unresolved checks, and dependency states. Repeated signatures plus the same failure indicate a stall, even when the agent produces different explanations. The signature is a stall detector, not a correctness metric. Stop before another iteration when the budget is exhausted or no credible recovery path remains.</p>
+      </section>
+      <section class="article-section">
+        <h2>Schedule around blockers without multiplying uncertainty</h2>
+        <p>With progress and failure represented explicitly, the manager can continue useful work while one branch waits. Fan out only nodes with satisfied dependencies and independent write targets. Parallel agents should return separate artifacts or patches; shared mutable workspaces create conflicts that checkpoints cannot explain away. A join node verifies that every required branch succeeded and that their outputs remain compatible before advancing. Keep blocked branches visible, including the missing input, responsible party, and condition that would make them runnable again. Do not keep polling them through model calls.</p>
+        <p>Durable shared state also becomes the memory system. Store decisions, constraints, artifact references, and verification evidence centrally; give each worker only its recipe card and relevant state slice. Treat narrative summaries as navigation aids rather than authoritative execution records. Route deterministic checks to code, routine bounded tasks to cheaper models, and ambiguous planning or persistent verification failures to stronger models. Escalation should include the failed evidence and consume a bounded allocation. Cap concurrent workers against the remaining run budget, since reducing latency through fan-out can increase total spend and integration pressure.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make approval a real execution boundary</h2>
+        <p>That scheduler is safe to leave unattended only if its permissions survive the same interruptions as its state. Put sensitive actions behind an infrastructure access proxy, with least-privilege policy defined in version-controlled files and reviewed independently of the agent. Use short-lived identities and just-in-time access rather than ambient, long-lived credentials. WAITING_APPROVAL must correspond to unavailable execution authority, not merely a sentence telling the model to wait. Bind approval to the concrete operation and target; if the proposed operation changes, its previous approval should not authorize the replacement.</p>
+        <p>After a restart, reload checkpoints, reconcile uncertain effects, revalidate dependencies, and obtain fresh access where required. A persisted approval record is evidence of a decision, not a credential. Keep session recordings and independent auditing outside the worker’s own narrative so recovery and review do not depend on its account of events. The morning result should show verified completions, explicit blockers, and exhausted budgets. An overnight loop succeeds because every effect is accountable and every pause has a defined recovery path, allowing the system to stop without losing the project.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Persist node state, action intent, receipts, and verification evidence outside the conversation.</li>
+          <li>Reconcile uncertain external effects before retrying; a crash does not prove an action failed.</li>
+          <li>Bound retries and spending, and detect stalls through artifacts and acceptance checks.</li>
+          <li>Parallelize independent writes and require verified joins before downstream execution.</li>
+          <li>Enforce approvals through infrastructure permissions and revalidate access after resume.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-google-cloud-tech">Google Cloud Tech</a> · <a href="/sources.html#creator-ai-news-strategy-daily-nate-b-jones">AI News &amp; Strategy Daily | Nate B Jones</a> · <a href="/sources.html#creator-austin-marchese">Austin Marchese</a> · <a href="/sources.html#creator-matt-johansen">Matt Johansen</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

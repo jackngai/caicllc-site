@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delegate One Bounded Task to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="Build trust in delegation by giving one sub-agent a narrow, read-only research task and requiring an evidence-backed report before authorizing changes.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/delegate-one-bounded-task-to-a-sub-agent.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Delegate One Bounded Task to a Sub-Agent | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="Build trust in delegation by giving one sub-agent a narrow, read-only research task and requiring an evidence-backed report before authorizing changes.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/delegate-one-bounded-task-to-a-sub-agent.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Delegate One Bounded Task to a Sub-Agent</h1>
+      <p>Build trust in delegation by giving one sub-agent a narrow, read-only research task and requiring an evidence-backed report before authorizing changes.</p>
+      <p class="post-date">Updated December 27, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Start with a question, not a second editor</h2>
+        <p>Your first sub-agent assignment should answer one bounded question about your project. A coding agent is an AI that can use tools, such as file readers, editors, and command runners, to act inside a working environment. A sub-agent is a separate AI worker assigned by the main agent to handle part of the job and report back. Start by delegating investigation: “Find where this application checks password length and identify the tests covering that rule.” You get useful work while keeping the result small enough to inspect.</p>
+        <p>This introduces the essential coordination pattern: the main agent holds the overall objective, the worker investigates a defined slice, and the main agent evaluates the findings. Asking two agents to “improve authentication” creates overlapping responsibilities and an unclear finish line. Asking one worker to locate a validation rule creates a checkable result. Larger agent workflows depend on supporting infrastructure and review processes; your first exercise needs only a clear question, limited access, and a required report.</p>
+      </section>
+      <section class="article-section">
+        <h2>Give the worker enough context and a firm boundary</h2>
+        <p>Once the question is narrow, specify what the worker needs to investigate it. Context is the information an agent has available while working, including instructions, conversation history, and file contents. A separate worker may not receive everything discussed with the main agent. Include the relevant project location, the behavior you are investigating, and any known starting files. Do not assume “the issue we discussed” will carry enough meaning into another session.</p>
+        <p>Give the main agent a brief like this: “Delegate one research task to a sub-agent. In this repository, locate password-length validation and its existing tests. Start with the authentication code and expand only as needed to follow references. Read and search files only. Do not edit files, install packages, run the application, or contact external services. Report the relevant file paths and symbols, how the rule is applied, existing test coverage, and anything you could not establish. Stop after reporting.” This defines inputs, permitted work, and completion without prescribing every search.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make the boundary real before delegating</h2>
+        <p>That brief expresses the boundary, but instructions alone do not enforce it. Check the tool permissions your agent environment provides and restrict the worker to reading and searching where possible. A command runner can do much more than inspect files, so broad command access deserves particular attention. Automatic approval is a fallible decision mechanism, not a replacement for hard access restrictions. If you cannot enforce read-only access, recognize that limitation before choosing the project and task.</p>
+        <p>Also check whether the environment exposes connected services. MCP, short for Model Context Protocol, is a way to connect an agent to additional tools or information sources. You do not need it for this repository-reading exercise. If connections are already available, keep their use outside the assignment. Review relevant project instruction files and skills, which are reusable task instructions, for stale or conflicting directions that could expand the work. The practical rule is to grant only what this investigation needs, keeping consequential actions outside its reach.</p>
+      </section>
+      <section class="article-section">
+        <h2>Accept the evidence before expanding the job</h2>
+        <p>With the assignment bounded, judge the returned report against the original question. It should identify the relevant files and functions, explain how they connect, and distinguish observations from uncertainty. “Validation looks fine” is not enough. “This function rejects short passwords, and this test checks the rejection” gives the main agent something concrete to verify. Reading a test establishes what it asserts; it does not establish that the test passes. Because this assignment prohibited execution, the report should say that tests were not run.</p>
+        <p>Have the main agent inspect the cited locations and check that they support the findings. If the worker could not locate the rule, ask for the areas searched and the unresolved question before broadening the assignment. If it proposes a fix, evaluate that as a separate next step. You have completed the exercise when one worker returns a useful, verifiable answer within its boundary. That is the foundation for later delegation: a small responsibility, an explicit handoff, and evidence the coordinator can check before allowing changes.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Begin with one read-only research question that has a checkable answer.</li>
+          <li>Provide the project location, relevant context, allowed actions, stopping point, and report requirements.</li>
+          <li>Use tool permissions to reinforce written boundaries where available.</li>
+          <li>Require file references, concrete findings, and explicit uncertainty.</li>
+          <li>Verify the report before turning its recommendations into an editing task.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-not-my-business">Not My Business</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

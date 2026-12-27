@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write a Project Note Your Agent Can Actually Use | Agents &amp; Sub-Agents | Calibrated AI</title>
+  <meta name="description" content="A short, accurate project note gives your coding agent the context to find the right files, make bounded changes, and prove the work is finished.">
+  <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/write-a-project-note-your-agent-can-actually-use.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Write a Project Note Your Agent Can Actually Use | Agents &amp; Sub-Agents | Calibrated AI">
+  <meta property="og:description" content="A short, accurate project note gives your coding agent the context to find the right files, make bounded changes, and prove the work is finished.">
+  <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/write-a-project-note-your-agent-can-actually-use.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
+      <h1>Write a Project Note Your Agent Can Actually Use</h1>
+      <p>A short, accurate project note gives your coding agent the context to find the right files, make bounded changes, and prove the work is finished.</p>
+      <p class="post-date">Updated December 27, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Give the agent a working map</h2>
+        <p>The most useful project note answers three questions: Where should I work, what rules apply, and how will I know I am done? A coding agent can act on those answers because it has tools: capabilities for reading files, editing code, and running commands. Chatting describes a change; an agent can carry it out. Your note should connect its capabilities to the specifics of your project.</p>
+        <p>Context is the information available to the agent while it works, including your request, instructions it has read, files it has inspected, and command results. A project note supplies reusable context so you do not have to explain the same layout and constraints every session. Put it in the instruction file your agent uses, such as CLAUDE.md for Claude Code, and ask the agent to read it before starting. Keep the current task in your request. The note should explain the project, not accumulate every conversation you have had about it.</p>
+      </section>
+      <section class="article-section">
+        <h2>Write the smallest useful instruction file</h2>
+        <p>With that purpose clear, start with information the agent would otherwise have to discover. Describe the project in one sentence, then map the few folders that matter. For an illustrative website, that might read: “src/pages/ contains page content; src/components/ contains shared interface elements; public/ contains static assets.” Add any important exception, such as a generated folder that should never be edited directly. Check these statements against the actual files. An outdated map confidently sends the agent to the wrong place.</p>
+        <p>Next, record the exact commands that establish whether a change works. A project might use “npm test” for automated tests and “npm run build” to check whether the site builds, but copy commands from your own project rather than assuming these examples apply. Explain their purpose and any prerequisites. Finish with a few local rules: “Use existing shared components,” “Keep customer-facing wording unchanged unless requested,” or “Report which checks ran and their results.” Each line should guide a decision or prevent a known mistake. Generic demands to be brilliant or meticulous add little operational value.</p>
+      </section>
+      <section class="article-section">
+        <h2>Turn the rules into a bounded assignment</h2>
+        <p>Once the note explains where and how to work, define how far the agent may go. Use reversibility as a starting point: inspecting files and making recoverable local edits usually need less oversight than publishing changes, deleting data, or transferring private information. Write concrete boundaries, such as “Prepare and verify changes locally; ask before deploying.” For website maintenance, document sensitive dependencies too. If a task touches domain settings, preserving email-related MX records is a specific requirement worth stating.</p>
+        <p>Written rules express intent, but they do not enforce access restrictions. Use the agent’s tool permissions for hard limits where available, and do not treat automatic approval as infallible. Then add acceptance criteria to each task: “Change the contact-page heading, preserve the form behavior, and run the documented checks.” For a larger task, divide the work into stages with an observable result at each stage. This gives the agent room to act while reserving consequential decisions for you.</p>
+      </section>
+      <section class="article-section">
+        <h2>Keep the note small and close the verification loop</h2>
+        <p>Those boundaries become easier to follow when the note stays short. Keep frequently needed facts in the main file and place specialized procedures in separate files, with clear directions about when to read them. A skill is a reusable set of instructions for a particular kind of work; it need not be loaded for every task. MCP, the Model Context Protocol, lets agents connect to tools and services. If a maintained connector replaces a custom integration procedure, reconsider whether that procedure still belongs in your instructions.</p>
+        <p>Apply the same discipline when delegating. A sub-agent is a separate agent session given a bounded assignment; provide the relevant project rules and a clear completion test instead of assuming it shares everything the main agent knows. After implementation, request actual check results, including anything that could not run. For consequential changes, have a fresh reviewer session compare the work with the original request, and scale human review to the potential harm. Update the note when commands, folders, or rules change. Its value comes from being a reliable working map, not a comprehensive history.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Record the project’s folder map, verified check commands, and a few actionable rules.</li>
+          <li>Keep reusable project instructions separate from the current task’s acceptance criteria.</li>
+          <li>Back consequential boundaries with tool permissions, not written instructions alone.</li>
+          <li>Give sub-agents the relevant context and an observable completion test.</li>
+          <li>Require actual verification results and prune instructions when the project changes.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-jay-e-robonuggets">Jay E | RoboNuggets</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a> · <a href="/sources.html#creator-dain-digital-artificial-intelligence-navigator">DAIN - Digital Artificial Intelligence Navigator</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/agents-and-subagents.html" class="text-link">Back to Agents &amp; Sub-Agents</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

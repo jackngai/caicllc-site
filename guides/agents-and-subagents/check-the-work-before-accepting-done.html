@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Check the Work Before Accepting “Done” | Agents &amp; Sub-Agents | Calibrated AI</title>
-  <meta name="description" content="Treat an agent’s completion message as a claim to verify against agreed requirements, visible changes, and relevant check results.">
+  <meta name="description" content="Treat an agent’s “done” as a claim to verify against your original request, the changed files, and actual check results.">
   <link rel="canonical" href="https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-done.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Calibrated AI Consulting">
   <meta property="og:title" content="Check the Work Before Accepting “Done” | Agents &amp; Sub-Agents | Calibrated AI">
-  <meta property="og:description" content="Treat an agent’s completion message as a claim to verify against agreed requirements, visible changes, and relevant check results.">
+  <meta property="og:description" content="Treat an agent’s “done” as a claim to verify against your original request, the changed files, and actual check results.">
   <meta property="og:url" content="https://caicllc.com/guides/agents-and-subagents/check-the-work-before-accepting-done.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,8 +50,8 @@
     <div class="container">
       <span class="eyebrow">Level 2 · <a href="/guides/agents-and-subagents.html" class="text-link">Agents &amp; Sub-Agents</a></span>
       <h1>Check the Work Before Accepting “Done”</h1>
-      <p>Treat an agent’s completion message as a claim to verify against agreed requirements, visible changes, and relevant check results.</p>
-      <p class="post-date">Updated December 20, 2026</p>
+      <p>Treat an agent’s “done” as a claim to verify against your original request, the changed files, and actual check results.</p>
+      <p class="post-date">Updated December 27, 2026</p>
     </div>
   </section>
 
@@ -59,33 +59,33 @@
     <div class="container">
       <article class="prose">
       <section class="article-section">
-        <h2>Define what “done” must look like</h2>
-        <p>A coding agent saying “done” is your cue to check the work. Unlike a chat assistant that suggests code, an agent can use tools, capabilities that let it read files, edit them, and run commands. That makes it useful, but it also creates room for false completion: claiming success when the requested outcome has not actually been achieved. Your strongest starting point is to describe the evidence you will accept before execution begins.</p>
-        <p>Turn a broad request into observable acceptance criteria. Instead of “Fix the signup form,” try: “An empty email shows a clear error; an invalid email cannot submit; a valid email still follows the existing signup flow.” Add scope and verification: “Keep changes limited to this behavior. Check each case and report the results.” These criteria give both you and the agent something concrete to inspect. For larger tasks, define a small set of verifiable stages so an early misunderstanding does not spread through the entire implementation.</p>
+        <h2>Make “done” something you can check</h2>
+        <p>A coding agent can read files, edit a project, and run commands through tools, which are capabilities the software makes available to it. That ability to act makes verification more important than it is in an ordinary chat. A confident completion message does not establish that the requested behavior works. Accept the work when the evidence matches your request, not when the agent sounds finished.</p>
+        <p>Start by turning your request into a few observable acceptance criteria. For a contact form, these might be: valid submissions show a confirmation, invalid email addresses show a useful error, and failed submissions preserve the entered text. Include boundaries such as “do not publish the site or send real emails.” If implementation has already started, recover these criteria from your original request before reviewing the result. For larger tasks, check them at meaningful stages so a mistaken assumption does not spread through the whole project.</p>
       </section>
       <section class="article-section">
-        <h2>Set boundaries alongside the outcome</h2>
-        <p>Once success is observable, define which actions the agent may take to reach it. A correct result can still come from an unacceptable action. Overreach means acting beyond the authority you gave it, such as publishing a change when you only requested an edit. Distinguish recoverable workspace actions from consequential external actions. You might permit local edits and checks while requiring approval before deployment, destructive deletion, or transferring sensitive information.</p>
-        <p>Make those boundaries part of the agent’s context: the instructions, files, and conversation it uses while working. Check project instructions such as CLAUDE.md and reusable skill files for stale or conflicting guidance, especially old rules about when work counts as complete. Where a boundary must hold, enforce it through available tool permissions as well as written instructions; automatic approval can make mistakes. If tools arrive through MCP, a connection mechanism for exposing external capabilities to an agent, review what those tools can actually do before allowing their use.</p>
+        <h2>Compare the changes with those criteria</h2>
+        <p>With a concrete definition of done, inspect what the agent actually changed. Ask it to list the changed files and connect each change to an acceptance criterion. In your IDE, open the change comparison, often called a diff, which shows added and removed lines. You do not need to understand every line to notice that the agent changed unrelated settings, removed existing content, or implemented only the successful submission path.</p>
+        <p>Use this prompt: “Compare the changed files with my original request. For each requirement, identify the relevant change, anything missing, and any changes outside the requested scope.” Treat that explanation as a map for your inspection, not as proof. Also distinguish false completion, where the agent claims unfinished work is complete, from overreach, where it takes actions you did not authorize. A working form does not excuse sending real messages during testing. Set tool permissions before execution wherever a hard boundary matters; a written instruction or automatic approval decision can fail.</p>
       </section>
       <section class="article-section">
-        <h2>Inspect the changes, then examine the checks</h2>
-        <p>With the outcome and boundaries established, review the actual changes before relying on the completion summary. Open the diff, the view showing added and removed lines. Ask the agent to identify which changes satisfy each acceptance criterion, then inspect those locations. For the signup example, look for the validation behavior and error message. Unexpected changes to unrelated files deserve an explanation. Even without understanding every line, you can compare the scope of the edits with the scope you authorized.</p>
-        <p>Next, require evidence from relevant checks. “Tests pass” leaves out what was tested and whether those tests cover your request. Ask for the checks actually run, their results, and anything skipped or blocked. A useful report distinguishes a successful check from an attempted one that could not finish. For visible behavior, inspect the result yourself where practical: try the empty, invalid, and valid email cases. If a check could not run, keep that criterion unverified. A confident explanation cannot substitute for the missing result.</p>
+        <h2>Require results, not promises to test</h2>
+        <p>The changed files show what was attempted; checks show whether the intended behavior holds. Ask: “What checks did you actually run on the current version, what were the results, and what remains unverified?” Request the relevant command and output for automated checks. “Tests should pass” is a prediction. “I added tests” describes another file change. Neither establishes that the checks ran successfully against the work you are accepting.</p>
+        <p>Match the checks to the request. For the contact form, inspect a successful submission, an invalid address, and a simulated failure that preserves the text. A successful build can show that the project compiles without demonstrating those behaviors. If the agent cannot run a check because a dependency or service is unavailable, have it mark that criterion unverified and explain what is needed. After any repair, rerun the affected checks. Keep the effort proportional: a small wording edit may need only inspection, while a customer-facing workflow deserves direct human testing.</p>
       </section>
       <section class="article-section">
-        <h2>Use a fresh review to make the acceptance decision</h2>
-        <p>Those checks establish evidence, but the implementing agent can still overlook a mistaken assumption. For meaningful changes, give a fresh reviewer session the original brief, acceptance criteria, diff, and check results. A sub-agent is a separate agent assigned a bounded part of the work; it can perform this review while a coordinating agent manages the overall task. Ask the reviewer to identify unmet criteria, unsupported claims, and unauthorized changes. Supplying the original requirements matters because the implementer’s summary may leave out exactly what needs scrutiny.</p>
-        <p>Keep review proportional to the consequences. A trivial text edit may need only a quick inspection; customer-facing behavior deserves human review, and financial or legal effects warrant stronger scrutiny. Another agent’s agreement is useful input, not a guarantee. Accept the work when the changed lines fit the request, relevant checks support the intended behavior, and unresolved limits are explicit. “Done” then becomes a conclusion you can defend with evidence.</p>
+        <h2>Use a fresh session to challenge completion</h2>
+        <p>Once the implementation has evidence behind it, give a fresh reviewer session the original request, acceptance criteria, current files, diff, and check results. Context is the information an agent has available while working. A fresh session provides a review context that is less shaped by the implementation conversation. Ask: “Inspect this work against the original requirements. Identify missing behavior, unrelated changes, and completion claims unsupported by evidence. Report findings before making edits.”</p>
+        <p>Some agents can delegate this review to a sub-agent, a separate agent assigned a bounded task. Whether you use that feature or open another session yourself, ensure the reviewer can inspect the actual work rather than merely read the implementer’s summary. A fresh review can catch omissions, but it is not a guarantee. Resolve findings, rerun affected checks, and use stronger human review when mistakes could have financial or legal consequences. Accept “done” only when each requirement has supporting evidence or a clearly stated limitation you deliberately accept.</p>
       </section>
       <section class="article-section">
         <h2>Key takeaways</h2>
         <ul class="takeaways">
-          <li>Define observable acceptance criteria before the agent starts editing.</li>
-          <li>Specify action boundaries separately from the desired outcome.</li>
-          <li>Inspect the diff and connect changed lines to your requirements.</li>
-          <li>Require actual check results and keep blocked checks marked unverified.</li>
-          <li>Use fresh review and human scrutiny in proportion to the consequences.</li>
+          <li>Define completion through observable behavior and explicit action boundaries.</li>
+          <li>Compare changed files with the original request, including missing and unrelated changes.</li>
+          <li>Require actual check results from the current version, with unverified behavior clearly identified.</li>
+          <li>Give a fresh reviewer the original brief and direct access to the work.</li>
+          <li>Scale human review to the consequences of failure.</li>
         </ul>
       </section>
       <aside class="article-credits">

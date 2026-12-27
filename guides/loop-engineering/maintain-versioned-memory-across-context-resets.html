@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintain Versioned Memory Across Context Resets | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Treat persistent agent memory as a versioned interface between runs, with separate rules for resuming execution, retrieving evidence, and changing durable instructions.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/maintain-versioned-memory-across-context-resets.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Maintain Versioned Memory Across Context Resets | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Treat persistent agent memory as a versioned interface between runs, with separate rules for resuming execution, retrieving evidence, and changing durable instructions.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/maintain-versioned-memory-across-context-resets.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Maintain Versioned Memory Across Context Resets</h1>
+      <p>Treat persistent agent memory as a versioned interface between runs, with separate rules for resuming execution, retrieving evidence, and changing durable instructions.</p>
+      <p class="post-date">Updated December 27, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Separate what happened from what should happen</h2>
+        <p>An autonomous agent should survive a context reset without turning yesterday’s workaround into tomorrow’s policy. The central design rule is to persist three distinct kinds of state: execution checkpoints, project evidence, and durable instructions. A markdown vault can hold all three, but a single growing memory file destroys their boundaries. Once an unfinished action, an observed behavior, and an approved requirement look equally authoritative, each restart compounds uncertainty instead of recovering intent.</p>
+        <p>Give each layer its own location and loading contract. A run checkpoint might live at `runs/&lt;run-id&gt;/checkpoint.md` and record the branch, commit, worktree, completed steps, unresolved failures, pending operations, and next verification command. Project evidence belongs alongside the artifacts that explain it: intent, specification, plan, test results, screenshots, and diagnostic logs. Durable instructions belong in a small root instruction file and narrowly scoped project rule files. Load the checkpoint to resume work, retrieve evidence for the current decision, and load only instructions applicable to the current scope.</p>
+        <p>Keep the intent → specification → plan chain explicit. Intent defines the requested outcome; the specification makes it testable; the plan coordinates execution. A checkpoint reports progress against that chain without rewriting it. If a session discovers that the plan conflicts with intent, record the conflict and propose an artifact change. Do not let a convenient implementation choice silently become the requirement inherited by the next agent.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make every inherited claim inspectable</h2>
+        <p>Once these layers are separate, version the relationships between them. A useful checkpoint records `intent_revision`, `spec_revision`, `plan_revision`, and `instruction_revision` alongside the code commit. That makes a resumed run reproducible enough to answer a critical question: was this decision made under the instructions and requirements currently in force? A changed specification should trigger reconciliation of the affected plan steps, not blind continuation from the last checked box.</p>
+        <p>For retrieved evidence, attach a compact record containing a stable ID, scope, source path, source revision, observation time, and validity condition. For example, “checkout fails with an expired session” should point to the failing test or browser evidence and the revision where it occurred. It should not enter durable instructions as “always refresh before checkout.” The former is an inspectable observation; the latter may encode an accidental workaround. Preserve the evidence needed to distinguish them, and mark a claim as superseded when a later observation replaces it.</p>
+        <p>Expiry should follow the claim’s dependency. A test result becomes stale when relevant code or fixtures change. A diagnosis may expire after the implicated component is replaced. An approved convention remains active until explicitly revised. Use time-based expiry where a better dependency is unavailable, but do not confuse recency with authority. At retrieval time, filter by scope and validity before ranking relevance. Returning fewer current records is safer and cheaper than filling the context window with contradictory history.</p>
+      </section>
+      <section class="article-section">
+        <h2>Resume through verification, not recollection</h2>
+        <p>Provenance makes memory inspectable; the harness must now enforce that inspection at every reset. Start recovery by comparing recorded revisions with the actual worktree and artifact revisions. Then verify the checkpoint’s next-action preconditions. If the checkpoint says a migration completed, inspect the resulting state before rerunning it. If it says tests passed, check which commit and command produced that result. A narrative assertion of completion is a pointer to verification, never the verification itself.</p>
+        <p>Keep the recovery packet bounded: current intent, relevant specification clauses, active plan steps, applicable instructions, and links to supporting evidence. Retrieve additional material when a decision requires it. This keeps long overnight loops from paying to reread an expanding transcript on every iteration. Record exact verification commands and evidence locations in the checkpoint so a fresh agent can reproduce a result without reconstructing the previous conversation. For user-visible behavior, retain browser screenshots or recordings alongside the tested revision.</p>
+        <p>Parallel workers should consume the same pinned instruction revision and write separate checkpoints and evidence records. Give one coordinator responsibility for integrating their results and proposing shared memory changes. Otherwise, simultaneous agents can overwrite guidance or promote mutually incompatible lessons. An independent review thread can compare completion evidence against the specification using its own context, while the coordinator checks that the reviewed artifacts match the revisions being integrated.</p>
+      </section>
+      <section class="article-section">
+        <h2>Promote lessons through a reviewed memory release</h2>
+        <p>Verified execution produces useful history, but history becomes guidance only through a separate promotion process. Schedule a distillation routine that reads session records, extracts candidate lessons, compares them with existing guidance, and generates a proposed patch. Deduplicate by the underlying rule and its scope, not merely by matching sentences. Multiple failed attempts caused by one stale assumption should produce one candidate correction with supporting references, not several increasingly emphatic instructions.</p>
+        <p>Have the routine produce a Memory Improvement Overview containing each proposed addition, replacement, or deletion; its evidence; its intended scope; and any conflicting guidance. Require human approval before applying changes to durable instructions. Analysis and application can run on separate schedules, allowing execution to continue against the last approved revision. Prefer a localized rule when the lesson concerns one subsystem. Reject proposals that restate existing guidance, preserve a temporary workaround, or generalize beyond their evidence.</p>
+        <p>Route mechanical extraction and duplicate detection to a cheaper model when it can preserve source references reliably; reserve stronger reasoning for conflicting claims and proposed behavioral changes. Bound the transcript batch, candidate count, and review budget per cycle. Release approved changes as a versioned patch with a reversible history, then pin subsequent runs to that revision. The system improves because evidence becomes reviewed guidance, not because every session adds more text. Across resets, execution resumes, evidence is revalidated, and instructions change deliberately.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Store execution checkpoints, project evidence, and durable instructions separately, with distinct loading rules.</li>
+          <li>Pin checkpoints to code, requirement, plan, and instruction revisions so resumed runs can detect drift.</li>
+          <li>Attach provenance and validity conditions to evidence; reverify claims before acting on them.</li>
+          <li>Let parallel workers produce isolated records while one coordinator integrates shared memory proposals.</li>
+          <li>Promote lessons through deduplication, scoped patches, human review, and reversible instruction releases.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-austin-marchese">Austin Marchese</a> · <a href="/sources.html#creator-rob-shocks">Rob Shocks</a> · <a href="/sources.html#creator-julie-kaiser">Julie Kaiser</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

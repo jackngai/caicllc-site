@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn Project Intent into an Independent Acceptance Harness | Loop Engineering | Calibrated AI</title>
+  <meta name="description" content="Long-running agents become dependable when project intent is compiled into an independent acceptance harness that grades behavior, preserves evidence, and keeps the definition of success outside the implementation loop.">
+  <link rel="canonical" href="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-an-independent-acceptance-harness.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Calibrated AI Consulting">
+  <meta property="og:title" content="Turn Project Intent into an Independent Acceptance Harness | Loop Engineering | Calibrated AI">
+  <meta property="og:description" content="Long-running agents become dependable when project intent is compiled into an independent acceptance harness that grades behavior, preserves evidence, and keeps the definition of success outside the implementation loop.">
+  <meta property="og:url" content="https://caicllc.com/guides/loop-engineering/turn-project-intent-into-an-independent-acceptance-harness.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-insights.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+        <div class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/" class="active">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-right">
+            <a href="/contact.html" class="btn btn-primary">Free consultation</a>
+          </div>
+        </div>
+        <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span></label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head" id="main">
+    <div class="container">
+      <span class="eyebrow">Level 3 · <a href="/guides/loop-engineering.html" class="text-link">Loop Engineering</a></span>
+      <h1>Turn Project Intent into an Independent Acceptance Harness</h1>
+      <p>Long-running agents become dependable when project intent is compiled into an independent acceptance harness that grades behavior, preserves evidence, and keeps the definition of success outside the implementation loop.</p>
+      <p class="post-date">Updated December 27, 2026</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+      <section class="article-section">
+        <h2>Compile intent into observable obligations</h2>
+        <p>The essential boundary in an autonomous coding loop is between changing the implementation and changing what counts as correct. If the coding agent controls both, a green run can mean it weakened the test. Start with an artifact chain: intent.md records the desired outcome and constraints; spec.md translates them into observable obligations; plan.md describes implementation work. Freeze the acceptance contract before the overnight run. The agent can revise its plan without silently revising the destination.</p>
+        <p>Make each obligation addressable and executable. “Support document import” is too loose. Specify which inputs must load, which properties must survive, what unsupported features should report, and which malformed inputs must fail safely. Assign requirement IDs and map each to fixtures, assertions, and evidence. Public format specifications provide strong oracles, but undocumented compatibility behavior needs observed examples. Mark those gaps explicitly. An agent cannot reliably recover a legacy quirk from an aspiration, and an untested requirement must remain unverified rather than disappearing into a completion summary.</p>
+      </section>
+      <section class="article-section">
+        <h2>Build an answer key with several kinds of evidence</h2>
+        <p>Once obligations are explicit, give each the cheapest oracle that actually establishes it. Use behavioral fixtures for deterministic transformations: a known input, an expected result, and an explicit comparison rule. For a document round trip, compare required semantic properties instead of bytes when serialization permits harmless differences. Keep parser acceptance, preservation of content, and rejection of malformed input as separate checks. Otherwise, one successful load can conceal destructive export behavior.</p>
+        <p>Then cross the boundaries fixtures cannot cover. Integration checks should exercise the real import, edit, save, and reopen path through the assembled application. Browser checks should capture specified states at fixed viewport sizes, with fonts, assets, and animation timing controlled. For a scroll-scrubbed backdrop, verify scroll positions against expected frame progression and capture endpoint screenshots. Visual comparison can flag clipping, layering, or composition failures, but screenshots alone cannot prove persistence or correct file output. Add automated security scanning as another gate, while recognizing that neither compilation nor a clean scan establishes the full acceptance contract.</p>
+      </section>
+      <section class="article-section">
+        <h2>Put the grader beyond the agent’s write boundary</h2>
+        <p>These checks become a meaningful answer key only when the implementation agent cannot rewrite their authority. Keep the canonical acceptance suite, fixtures, visual baselines, and runner configuration in a separately controlled location. Mount them read-only or execute them through an external runner. A repository instruction saying “do not edit tests” is insufficient. The process that edits application code must lack permission to alter the grading inputs, expected outputs, or final verdict.</p>
+        <p>Have the trusted runner build and test the exact candidate revision, then record its identity alongside the harness version and results. Reject missing checks and incomplete runs instead of treating them as success. Feed useful diagnostics back to the coding agent, including requirement IDs, assertion differences, logs, and screenshots. Independence does not require secrecy; the agent needs feedback to improve. It requires that proposed baseline changes or test corrections follow a separate review path. Also distinguish a runner failure from a product failure, so an unavailable browser or broken fixture setup does not trigger hours of speculative application edits.</p>
+      </section>
+      <section class="article-section">
+        <h2>Make every repair produce durable, comparable evidence</h2>
+        <p>With the grader isolated, structure autonomy around a bounded repair cycle: submit a candidate, collect the verdict, classify failures, patch the implementation, and resubmit. Run compiler checks and targeted fixtures first, affected integration checks next, and the complete acceptance suite before declaring completion. A targeted pass is useful feedback, not a release signal. Cap repeated attempts and stop when successive patches reproduce the same failure signature without improving the result.</p>
+        <p>Persist the loop’s state outside the conversation window. Record the candidate revision, harness version, failing requirement IDs, attempted repairs, and evidence locations. Keep these records distinct from authoritative intent: an agent’s hypothesis must not become a requirement through repetition. A fresh worker should reconstruct the current problem from artifacts without inheriting a long speculative transcript. Preserve failures as well as passes so regressions remain visible. If an obligation is ambiguous or its oracle is absent, produce a blocked result with the specific missing decision. An overnight agent should stop honestly rather than invent acceptance criteria to keep moving.</p>
+      </section>
+      <section class="article-section">
+        <h2>Scale repairs without diluting the completion signal</h2>
+        <p>That durable state makes parallelism and model routing useful rather than chaotic. Give workers isolated branches or worktrees and partition repairs by requirement or component. Each worker receives the same contract and returns a candidate with evidence. Validate the integrated revision centrally: passing branch-level checks do not establish that combined changes work. Use deterministic tools for grading, cheaper models for log triage or narrow repairs, and stronger reasoning or vision models where diagnosis actually needs them. Model choice changes the cost of producing a candidate, not the acceptance standard.</p>
+        <p>Control cost with per-repair attempt limits, token budgets, and wall-clock limits. Reuse expensive results only when the relevant code, dependencies, environment, and harness inputs are unchanged. Reserve full browser and visual runs for meaningful candidates, but require fresh final evidence for the integrated result. The governing distinction remains simple: the implementation agent proposes that the project is finished; an independently controlled harness establishes which obligations it satisfies. Overnight autonomy becomes credible when completion is an evidenced property of a specific build, not the last sentence the agent writes.</p>
+      </section>
+      <section class="article-section">
+        <h2>Key takeaways</h2>
+        <ul class="takeaways">
+          <li>Map every requirement to an executable check, explicit evidence, or a declared verification gap.</li>
+          <li>Keep canonical tests, fixtures, baselines, and verdict generation outside the coding agent’s write permissions.</li>
+          <li>Bind acceptance evidence to the exact candidate revision and harness version.</li>
+          <li>Persist failure history and repair attempts without allowing agent hypotheses to redefine intent.</li>
+          <li>Parallelize repairs and route models by task, then grade the integrated result against one unchanged contract.</li>
+        </ul>
+      </section>
+      <aside class="article-credits">
+        <p class="attribution-label">Drawn from creators we follow</p>
+        <p><a href="/sources.html#creator-theaiexplainer">TheAiExplainer</a> · <a href="/sources.html#creator-matthew-berman">Matthew Berman</a> · <a href="/sources.html#creator-rob-shocks">Rob Shocks</a> · <a href="/sources.html#creator-mark-kashef">Mark Kashef</a></p>
+        <p class="credits-note">We distil and credit. Full talks and demos are linked on the <a href="/sources.html">sources page</a>.</p>
+      </aside>
+        <p class="back-link"><a href="/guides/loop-engineering.html" class="text-link">Back to Loop Engineering</a></p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="/index.html" class="brand"><span class="brand-mark">CA</span> Calibrated AI</a>
+          <p class="footer-blurb">Practical AI consulting for individuals and small businesses. No hype, just results you can ship.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/insights/">Insights</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/scorecard.html">Free Scorecard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/prompt-engineering.html">Prompt Engineering</a></li>
+            <li><a href="/guides/agents-and-subagents.html">Agents &amp; Sub-Agents</a></li>
+            <li><a href="/guides/loop-engineering.html">Loop Engineering</a></li>
+            <li><a href="/sources.html">Sources &amp; creators</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@caicllc.com">hello@caicllc.com</a></li>
+            <li><a href="/contact.html">Contact form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Calibrated AI Consulting LLC. All rights reserved.</p>
+        <p>Curated from the best of what we are learning in AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
